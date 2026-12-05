@@ -8,7 +8,12 @@
     "quickExit": "Quick exit",
     "quickExitTooltip": "Tap here at any time to leave this page quickly.",
     "back": "Back",
-    "staffPortal": "Organization & Staff Portal"
+    "home": "Home",
+    "findHelp": "Find help",
+    "checkCase": "Check status",
+    "emergencyInfo": "Emergency help",
+    "staffPortal": "Staff Portal",
+    "menu": "Menu"
   },
   "emergency": {
     "stripPrefix": "In danger now?",

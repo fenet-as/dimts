@@ -8,7 +8,12 @@
     "quickExit": "በፍጥነት ውጣ",
     "quickExitTooltip": "ይህን ገጽ በፍጥነት ለመልቀቅ በማንኛውም ጊዜ እዚህ ይንኩ።",
     "back": "ተመለስ",
-    "staffPortal": "የድርጅቶች እና ሰራተኞች መግቢያ"
+    "home": "መነሻ",
+    "findHelp": "እርዳታ ፈልግ",
+    "checkCase": "ጉዳይ መከታተያ",
+    "emergencyInfo": "የአደጋ ጊዜ መረጃ",
+    "staffPortal": "የሰራተኞች መግቢያ",
+    "menu": "ማውጫ"
   },
   "emergency": {
     "stripPrefix": "አሁን አደጋ ላይ ነዎት?",

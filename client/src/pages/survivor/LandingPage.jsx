@@ -1,8 +1,16 @@
-import { ArrowRight, Globe, Lock, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  FileCheck2,
+  FilePlus2,
+  Globe,
+  Lock,
+  Phone,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
-import { Button } from '../../components/Button';
 import { useAppState } from '../../state/AppStateContext';
 
 export function LandingPage() {
@@ -17,78 +25,109 @@ export function LandingPage() {
 
   return (
     <SurvivorLayout wide showExitTooltip>
-      <div className="landing-hero-grid">
-        <div className="stack-24">
-          <div className="stack-12">
-            <h1 className="text-display">{t('landing.title')}</h1>
-            <p className="text-body-l" style={{ color: 'var(--color-neutral-700)' }}>
-              {t('landing.body')}
-            </p>
-          </div>
-
-          <div className="landing-cta-row">
-            <Button
-              variant="primary"
-              size="lg"
-              icon={<ArrowRight size={18} aria-hidden="true" />}
-              onClick={handleStart}
-            >
-              {t('landing.findHelp')}
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={() => navigate('/case/check')}
-            >
-              {t('landing.checkExisting')}
-            </Button>
-          </div>
-        </div>
-
-        <aside className="panel-card stack-16">
-          <div className="row-12">
-            <span className="choice-card-icon">
-              <Lock size={19} aria-hidden="true" />
-            </span>
-            <span className="text-body" style={{ fontWeight: 500 }}>
-              {t('landing.reassurePrivate')}
-            </span>
-          </div>
-
-          <div className="row-12">
-            <span className="choice-card-icon">
-              <SlidersHorizontal size={19} aria-hidden="true" />
-            </span>
-            <span className="text-body" style={{ fontWeight: 500 }}>
-              {t('landing.reassureControl')}
-            </span>
-          </div>
-
-          <div className="row-12">
-            <span className="choice-card-icon">
-              <Globe size={19} aria-hidden="true" />
-            </span>
-            <span className="text-body" style={{ fontWeight: 500 }}>
-              {t('landing.reassureLang')}
-            </span>
-          </div>
-        </aside>
+      <div className="stack-8">
+        <h1 className="text-display">{t('landing.title')}</h1>
+        <p className="text-body-l" style={{ color: 'var(--color-neutral-700)', maxWidth: 680 }}>
+          {t('landing.body')}
+        </p>
       </div>
 
-      <div
-        className="row-between"
-        style={{
-          marginTop: 'auto',
-          paddingTop: 'var(--space-24)',
-          borderTop: '1px solid var(--color-neutral-300)',
-          flexWrap: 'wrap',
-        }}
-      >
-        <p className="text-caption">{t('common.syntheticNotice')}</p>
-        <Link to="/staff/login" className="text-label">
-          {t('nav.staffPortal')}
+      {/* 2x2 action grid matching reference layout (existing routes only) */}
+      <div className="landing-cards-grid">
+        <button
+          type="button"
+          className="landing-action-card featured"
+          onClick={handleStart}
+        >
+          <span className="choice-card-icon" style={{ backgroundColor: 'var(--color-white)' }}>
+            <FilePlus2 size={22} aria-hidden="true" />
+          </span>
+          <div className="row-between" style={{ alignItems: 'flex-end' }}>
+            <div className="stack-8" style={{ gap: 4 }}>
+              <span className="text-h2">{t('landing.findHelp')}</span>
+              <span className="text-caption">{t('landing.reassurePrivate')}</span>
+            </div>
+            <span className="landing-card-arrow" aria-hidden="true">
+              <ArrowRight size={18} />
+            </span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          className="landing-action-card"
+          onClick={() => navigate('/case/check')}
+        >
+          <span className="choice-card-icon">
+            <FileCheck2 size={22} aria-hidden="true" />
+          </span>
+          <div className="row-between" style={{ alignItems: 'flex-end' }}>
+            <div className="stack-8" style={{ gap: 4 }}>
+              <span className="text-h2">{t('landing.checkExisting')}</span>
+              <span className="text-caption">{t('checkCase.helper')}</span>
+            </div>
+            <span className="landing-card-arrow" aria-hidden="true">
+              <ArrowRight size={18} />
+            </span>
+          </div>
+        </button>
+
+        <Link to="/emergency" className="landing-action-card">
+          <span className="choice-card-icon" style={{ backgroundColor: 'var(--color-error-50)', color: 'var(--color-error-700)' }}>
+            <Phone size={22} aria-hidden="true" />
+          </span>
+          <div className="row-between" style={{ alignItems: 'flex-end' }}>
+            <div className="stack-8" style={{ gap: 4 }}>
+              <span className="text-h2">{t('nav.emergencyInfo')}</span>
+              <span className="text-caption">{t('emergency.subtitle')}</span>
+            </div>
+            <span className="landing-card-arrow" aria-hidden="true">
+              <ArrowRight size={18} />
+            </span>
+          </div>
+        </Link>
+
+        <Link to="/staff/login" className="landing-action-card">
+          <span className="choice-card-icon">
+            <Building2 size={22} aria-hidden="true" />
+          </span>
+          <div className="row-between" style={{ alignItems: 'flex-end' }}>
+            <div className="stack-8" style={{ gap: 4 }}>
+              <span className="text-h2">{t('nav.staffPortal')}</span>
+              <span className="text-caption">{t('staff.portalTitle')}</span>
+            </div>
+            <span className="landing-card-arrow" aria-hidden="true">
+              <ArrowRight size={18} />
+            </span>
+          </div>
         </Link>
       </div>
+
+      {/* Privacy & reassurance bar */}
+      <div className="landing-trust-bar">
+        <div className="row-12">
+          <span className="choice-card-icon">
+            <Lock size={18} aria-hidden="true" />
+          </span>
+          <span className="text-label">{t('landing.reassurePrivate')}</span>
+        </div>
+        <div className="row-12">
+          <span className="choice-card-icon">
+            <SlidersHorizontal size={18} aria-hidden="true" />
+          </span>
+          <span className="text-label">{t('landing.reassureControl')}</span>
+        </div>
+        <div className="row-12">
+          <span className="choice-card-icon">
+            <Globe size={18} aria-hidden="true" />
+          </span>
+          <span className="text-label">{t('landing.reassureLang')}</span>
+        </div>
+      </div>
+
+      <p className="text-caption" style={{ marginTop: 'auto' }}>
+        {t('common.syntheticNotice')}
+      </p>
     </SurvivorLayout>
   );
 }

@@ -149,27 +149,44 @@ html:lang(am) .text-body {
   border: 0;
 }
 
-/* Survivor mobile-first layout (warm cream background, centered 480px column) */
+/* Unified Sidebar + Header layout for Survivor pages */
 .survivor-shell {
   min-height: 100dvh;
+  display: flex;
   background-color: var(--color-neutral-50);
+}
+
+.survivor-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background-color: var(--color-primary-700);
+  color: var(--color-white);
   display: flex;
   flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+
+.survivor-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-neutral-50);
 }
 
 .survivor-column {
   width: 100%;
-  max-width: 560px;
+  max-width: 700px;
   margin: 0 auto;
-  min-height: 100dvh;
-  background-color: var(--color-neutral-50);
+  flex: 1;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 0 1px var(--color-neutral-300), var(--shadow-1);
 }
 
 .survivor-column.wide {
-  max-width: 980px;
+  max-width: 1040px;
 }
 
 .survivor-main {
@@ -181,20 +198,8 @@ html:lang(am) .text-body {
 }
 
 @media (min-width: 720px) {
-  .survivor-shell {
-    padding: var(--space-24) var(--space-16);
-  }
-
-  .survivor-column {
-    min-height: calc(100dvh - 48px);
-    border-radius: var(--radius-16);
-    border: 1px solid var(--color-neutral-300);
-    box-shadow: var(--shadow-1);
-    overflow: clip;
-  }
-
-  .survivor-column.wide .survivor-main {
-    padding: var(--space-32);
+  .survivor-main {
+    padding: var(--space-32) var(--space-24);
   }
 }
 
@@ -203,13 +208,41 @@ html:lang(am) .text-body {
   bottom: 0;
   z-index: 20;
   background-color: var(--color-white);
-  border-top: 1px solid var(--color-neutral-300);
-  padding: var(--space-16);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-16) var(--radius-16) 0 0;
+  padding: var(--space-16) var(--space-24);
   padding-bottom: max(var(--space-16), env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  box-shadow: 0 -4px 16px rgba(73, 53, 104, 0.05);
+  box-shadow: 0 -4px 16px rgba(73, 53, 104, 0.06);
+}
+
+@media (max-width: 860px) {
+  .survivor-shell {
+    flex-direction: column;
+  }
+
+  .survivor-sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    z-index: 45;
+    display: none;
+    overflow-y: auto;
+  }
+
+  .survivor-sidebar.mobile-open {
+    display: flex;
+  }
+
+  .survivor-sidebar .staff-sidebar-header {
+    display: none;
+  }
 }
 
 /* Staff desktop layout */
