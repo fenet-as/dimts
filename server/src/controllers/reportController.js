@@ -1,6 +1,11 @@
+
 const pool = require("../config/db");
 const bcrypt = require("bcrypt");
 const { randomBytes, randomInt } = require("crypto");
+
+const {
+    findMatchingOrganizations
+} = require("../services/organizationMatching");
 
 const submitReport = async (req, res) => {
     const {
@@ -18,12 +23,19 @@ const submitReport = async (req, res) => {
         });
     }
 
+    const allowedServices = [
+        "medical",
+        "legal",
+        "psychological",
+        "shelter",
+        "protection",
+        "unsure"
+    ];
+
     if (
         !["am", "en"].includes(language || "am") ||
         support_needs.length === 0 ||
-        support_needs.some(service =>
-            !["medical", "legal", "psychological", "shelter", "protection", "unsure"].includes(service)
-        )
+        support_needs.some(service => !allowedServices.includes(service))
     ) {
         return res.status(400).json({
             success: false,
@@ -41,9 +53,11 @@ const submitReport = async (req, res) => {
         });
     }
 
-    const client = await pool.connect();
+    let client;
 
     try {
+        client = await pool.connect();
+
         await client.query("BEGIN");
 
         const caseCode = `ENAT-${randomBytes(5).toString("hex").toUpperCase()}`;
@@ -67,11 +81,50 @@ const submitReport = async (req, res) => {
 
         const report = reportResult.rows[0];
 
-        for (const service of [...new Set(support_needs)]) {
+        const uniqueNeeds = [...new Set(support_needs)];
+
+        for (const service of uniqueNeeds) {
             await client.query(
-                `INSERT INTO report_support_needs (report_id, service)
-                 VALUES ($1, $2)`,
+                `INSERT INTO report_support_needs
+                (report_id, service_type)
+                VALUES ($1, $2)`,
                 [report.id, service]
+            );
+        }
+
+        let matchedOrganizations = [];
+        let queueReason = null;
+
+        if (uniqueNeeds.includes("unsure")) {
+            queueReason = "survivor_unsure";
+        } else {
+            matchedOrganizations = await findMatchingOrganizations(
+                uniqueNeeds,
+                area_id,
+                client
+            );
+
+            const matchedServices = [
+                ...new Set(
+                    matchedOrganizations.map(org => org.service_type)
+                )
+            ];
+
+            const unmatchedServices = uniqueNeeds.filter(
+                service => !matchedServices.includes(service)
+            );
+
+            if (unmatchedServices.length > 0) {
+                queueReason = "no_matching_organization";
+            }
+        }
+
+        if (queueReason) {
+            await client.query(
+                `INSERT INTO coordinator_queue
+                (report_id, reason, status)
+                VALUES ($1, $2, 'open')`,
+                [report.id, queueReason]
             );
         }
 
@@ -83,12 +136,16 @@ const submitReport = async (req, res) => {
             data: {
                 case_code: report.case_code,
                 pin,
-                created_at: report.created_at
+                created_at: report.created_at,
+                matched_organizations: matchedOrganizations,
+                coordinator_review_required: Boolean(queueReason)
             }
         });
 
     } catch (error) {
-        await client.query("ROLLBACK");
+        if (client) {
+            await client.query("ROLLBACK");
+        }
 
         console.error("Report submission error:", error.message);
 
@@ -98,7 +155,9 @@ const submitReport = async (req, res) => {
         });
 
     } finally {
-        client.release();
+        if (client) {
+            client.release();
+        }
     }
 };
 
