@@ -14,7 +14,9 @@
     "checkCase": "ጉዳይ መከታተያ",
     "emergencyInfo": "የአደጋ ጊዜ መረጃ",
     "staffPortal": "የሰራተኞች መግቢያ",
-    "menu": "ማውጫ"
+    "menu": "ማውጫ",
+    "darkMode": "ጨለማ ገጽታ",
+    "lightMode": "ብሩህ ገጽታ"
   },
   "emergency": {
     "stripPrefix": "አሁን አደጋ ላይ ነዎት?",

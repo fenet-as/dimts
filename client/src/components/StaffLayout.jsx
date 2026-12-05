@@ -2,6 +2,7 @@ import { LogOut, Inbox, Building2, ListChecks, ShieldCheck, FileText, Clock, Che
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from './LanguageToggle';
+import { ThemeToggle } from './ThemeToggle';
 import { Button } from './Button';
 import { apiClient } from '../api/client';
 import { useAppState } from '../state/AppStateContext';
@@ -82,6 +83,7 @@ export function StaffLayout({ title, children }) {
         <header className="staff-topbar">
           <h1 className="text-h2">{title}</h1>
           <div className="row-12">
+            <ThemeToggle />
             <LanguageToggle />
           </div>
         </header>

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
 import { InfoBanner, ErrorBanner } from '../../components/Banners';
 import { LanguageToggle } from '../../components/LanguageToggle';
+import { ThemeToggle } from '../../components/ThemeToggle';
 import { apiClient } from '../../api/client';
 
 export function OrgRegisterPage() {
@@ -65,7 +66,10 @@ export function OrgRegisterPage() {
           <Link to="/staff/login" className="text-label">
             ← {t('staff.loginTitle')}
           </Link>
-          <LanguageToggle />
+          <div className="row-8">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
         </div>
 
         <div className="panel-card stack-16">

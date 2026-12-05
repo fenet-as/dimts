@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Building2,
   FileCheck2,
   FilePlus2,
   Globe,
@@ -32,7 +31,7 @@ export function LandingPage() {
         </p>
       </div>
 
-      {/* 2x2 action grid matching reference layout (existing routes only) */}
+      {/* Survivor action cards */}
       <div className="landing-cards-grid">
         <button
           type="button"
@@ -80,21 +79,6 @@ export function LandingPage() {
             <div className="stack-8" style={{ gap: 4 }}>
               <span className="text-h2">{t('nav.emergencyInfo')}</span>
               <span className="text-caption">{t('emergency.subtitle')}</span>
-            </div>
-            <span className="landing-card-arrow" aria-hidden="true">
-              <ArrowRight size={18} />
-            </span>
-          </div>
-        </Link>
-
-        <Link to="/staff/login" className="landing-action-card">
-          <span className="choice-card-icon">
-            <Building2 size={22} aria-hidden="true" />
-          </span>
-          <div className="row-between" style={{ alignItems: 'flex-end' }}>
-            <div className="stack-8" style={{ gap: 4 }}>
-              <span className="text-h2">{t('nav.staffPortal')}</span>
-              <span className="text-caption">{t('staff.portalTitle')}</span>
             </div>
             <span className="landing-card-arrow" aria-hidden="true">
               <ArrowRight size={18} />

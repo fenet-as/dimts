@@ -28,7 +28,18 @@ export function AppStateProvider({ children }) {
   const [intake, setIntake] = useState(INITIAL_INTAKE);
   const [quickExitTooltipSeen, setQuickExitTooltipSeen] = useState(false);
   const [staffUser, setStaffUser] = useState(null);
+  const [theme, setTheme] = useState('light');
   const inactivityTimer = useRef(null);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.theme = theme;
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const resetSurvivorState = useCallback(() => {
     setIntake(INITIAL_INTAKE);
@@ -96,6 +107,8 @@ export function AppStateProvider({ children }) {
         setQuickExitTooltipSeen,
         staffUser,
         setStaffUser,
+        theme,
+        toggleTheme,
       }}
     >
       {children}

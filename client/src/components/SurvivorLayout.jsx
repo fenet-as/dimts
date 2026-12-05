@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Building2, FileCheck2, FilePlus2, Home, LayoutGrid, Phone, Shield } from 'lucide-react';
+import { FileCheck2, FilePlus2, Home, LayoutGrid, Phone, Shield } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppBar } from './AppBar';
@@ -35,12 +35,6 @@ export function SurvivorLayout({
       label: t('nav.emergencyInfo'),
       Icon: Phone,
       match: (p) => p.startsWith('/emergency'),
-    },
-    {
-      to: '/staff/login',
-      label: t('nav.staffPortal'),
-      Icon: Building2,
-      match: (p) => p.startsWith('/staff') || p.startsWith('/org'),
     },
   ];
 

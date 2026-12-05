@@ -1,8 +1,9 @@
-import { ArrowRight, Globe, Lock, Shield, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Building2, Globe, Lock, Shield, SlidersHorizontal } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
 import { LanguageToggle } from '../../components/LanguageToggle';
+import { ThemeToggle } from '../../components/ThemeToggle';
 
 export function WelcomePage() {
   const { t } = useTranslation();
@@ -34,7 +35,10 @@ export function WelcomePage() {
             </Link>
           </nav>
 
-          <LanguageToggle />
+          <div className="row-8">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
         </div>
       </header>
 
@@ -131,6 +135,34 @@ export function WelcomePage() {
             <p className="text-body" style={{ fontWeight: 600 }}>
               {t('landing.reassureLang')}
             </p>
+          </div>
+        </section>
+
+        {/* Dedicated Staff & Organization entry on the landing page */}
+        <section
+          className="panel-card row-between"
+          style={{ flexWrap: 'wrap', gap: 'var(--space-16)' }}
+        >
+          <div className="row-12">
+            <span className="choice-card-icon">
+              <Building2 size={20} aria-hidden="true" />
+            </span>
+            <div className="stack-8" style={{ gap: 2 }}>
+              <h2 className="text-h3">{t('staff.portalTitle')}</h2>
+              <span className="text-caption">{t('staff.org.regNotice')}</span>
+            </div>
+          </div>
+          <div className="row-12" style={{ flexWrap: 'wrap' }}>
+            <Link to="/staff/login">
+              <Button variant="secondary" size="md">
+                {t('staff.signIn')}
+              </Button>
+            </Link>
+            <Link to="/org/register">
+              <Button variant="tertiary" size="md">
+                {t('staff.registerOrg')}
+              </Button>
+            </Link>
           </div>
         </section>
       </main>

@@ -14,7 +14,9 @@
     "checkCase": "Check status",
     "emergencyInfo": "Emergency help",
     "staffPortal": "Staff Portal",
-    "menu": "Menu"
+    "menu": "Menu",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "emergency": {
     "stripPrefix": "In danger now?",

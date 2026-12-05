@@ -1,11 +1,13 @@
 :root {
-  /* SafeHer Theme Palette — Cream, Soft Lavender, Deep Purple & Dusty Pink */
+  /* SafeHer Light Theme — Cream, Soft Lavender, Deep Purple & Dusty Pink */
   --color-primary-800: #3A2954;
   --color-primary-700: #493568; /* Deep Purple */
   --color-primary-600: #5B447E;
   --color-primary-500: #705896;
   --color-primary-100: #E5DCF3;
   --color-primary-50: #F3EEFA;  /* Soft Lavender */
+  --color-link: #493568;
+  --color-on-primary: #FFFFFF;
 
   --color-dusty-pink: #E9A6B5;  /* Dusty Pink Accent */
   --color-dusty-pink-soft: #F9E9EE;
@@ -17,6 +19,11 @@
   --color-neutral-100: #F6F1FA;
   --color-neutral-50: #FFFCF8;  /* Warm Cream (Main background) */
   --color-white: #FFFFFF;       /* White (Card background) */
+
+  --color-header-bg: rgba(255, 255, 255, 0.94);
+  --color-sidebar-bg: #493568;
+  --color-hover-surface: #FCFAFE;
+  --color-banner-warn-border: #F4DBB2;
 
   --color-exit-600: #9C2434;
   --color-exit-700: #7E1B28;
@@ -64,6 +71,49 @@
   /* Motion */
   --transition-fast: 150ms ease;
   --transition-sheet: 200ms ease-out;
+}
+
+:root[data-theme="dark"] {
+  /* Dark Mode — Deep Plum Charcoal, Muted Lavender & Blush Highlights */
+  --color-primary-800: #4C386E;
+  --color-primary-700: #684E94;
+  --color-primary-600: #7B60A8;
+  --color-primary-500: #967AC4;
+  --color-primary-100: #3D3154;
+  --color-primary-50: #2C233D;
+  --color-link: #CFC0EC;
+
+  --color-dusty-pink: #E9A6B5;
+  --color-dusty-pink-soft: #3A2531;
+
+  --color-neutral-900: #F5F1FA;
+  --color-neutral-700: #D2C9E0;
+  --color-neutral-500: #A49AB3;
+  --color-neutral-300: #3B324C;
+  --color-neutral-100: #2A2338;
+  --color-neutral-50: #16131D;  /* Dark Main background */
+  --color-white: #211C2B;       /* Dark Card background */
+
+  --color-header-bg: rgba(33, 28, 43, 0.94);
+  --color-sidebar-bg: #1B1626;
+  --color-hover-surface: #292236;
+  --color-banner-warn-border: #634924;
+
+  --color-accent-700: #F6C578;
+  --color-accent-50: #352917;
+
+  --color-success-700: #80DAA5;
+  --color-success-50: #183426;
+
+  --color-info-700: #CFC0EC;
+  --color-info-50: #2C233D;
+
+  --color-error-700: #F49AA6;
+  --color-error-50: #3B1E26;
+
+  --shadow-1: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --focus-ring: 2px solid #B79EE2;
 }
 
 @media (prefers-reduced-motion: reduce) {

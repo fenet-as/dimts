@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';
 import { ErrorBanner, InfoBanner } from '../components/Banners';
 import { LanguageToggle } from '../components/LanguageToggle';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { DEMO_STAFF_USERS } from '../data/mockData';
 import { apiClient } from '../api/client';
 import { useAppState } from '../state/AppStateContext';
@@ -61,7 +62,10 @@ export function StaffLoginPage() {
           <Link to="/" className="text-label">
             ← {t('staff.backToGuide')}
           </Link>
-          <LanguageToggle />
+          <div className="row-8">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
         </div>
 
         <div className="panel-card stack-16">

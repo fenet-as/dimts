@@ -2,6 +2,7 @@ import { ChevronLeft, Menu, Shield, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from './LanguageToggle';
+import { ThemeToggle } from './ThemeToggle';
 
 export function AppBar({
   onBack,
@@ -55,6 +56,7 @@ export function AppBar({
         </div>
 
         <div className="app-bar-right">
+          <ThemeToggle />
           <LanguageToggle />
         </div>
       </div>
