@@ -237,6 +237,7 @@ export function ConsentPage() {
                   />
                   <ToggleRow
                     label={t('consent.shareContact')}
+                    sublabel={t('consent.shareContactHint')}
                     checked={c.contact}
                     onChange={(val) => updateOrgConsent(key, { contact: val })}
                   />

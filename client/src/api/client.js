@@ -200,6 +200,10 @@ export const apiClient = {
           updatedAt: ref.updatedAt,
           createdByCoordinator: Boolean(ref.createdByCoordinator),
           hasActiveConsent: Boolean(ref.consent && !ref.consent.withdrawnAt),
+          hasSharedContact: Boolean(
+            ref.consent && !ref.consent.withdrawnAt && ref.consent.shareContact && ref.consent.contactValue
+          ),
+          sharedContactMethod: ref.consent?.shareContact ? ref.consent.contactMethod : null,
         };
       });
 
@@ -322,6 +326,33 @@ export const apiClient = {
       createdAt: now,
     });
     return { status: 'withdrawn' };
+  },
+
+  async shareReferralContact(referralId, { contactMethod, contactValue }) {
+    await delay(140);
+    const ref = store.referrals.find(
+      (r) =>
+        r.id === referralId &&
+        r.reportId === store.activeSurvivorReportId &&
+        r.consent &&
+        !r.consent.withdrawnAt
+    );
+    if (!ref) throw { code: 'NOT_FOUND', message: 'Referral not found' };
+
+    const now = new Date().toISOString();
+    ref.consent.shareContact = true;
+    ref.consent.contactMethod = contactMethod || 'phone';
+    ref.consent.contactValue = String(contactValue || '').trim();
+    ref.updatedAt = now;
+    ref.events.push({
+      id: Date.now(),
+      actorType: 'survivor',
+      fromStatus: ref.status,
+      toStatus: ref.status,
+      note: 'Survivor shared contact method after organization received case',
+      createdAt: now,
+    });
+    return { shared: true };
   },
 
   async deleteMyReport() {

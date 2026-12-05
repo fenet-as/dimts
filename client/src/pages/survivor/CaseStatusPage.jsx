@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Eye, EyeOff, Trash2 } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, Phone, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
@@ -39,6 +39,11 @@ export function CaseStatusPage() {
   });
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [sharingContactId, setSharingContactId] = useState(null);
+  const [contactMethod, setContactMethod] = useState('phone');
+  const [contactValue, setContactValue] = useState('');
+  const [contactError, setContactError] = useState('');
+  const [sendingContact, setSendingContact] = useState(false);
 
   const loadCase = useCallback(async () => {
     try {
@@ -102,6 +107,35 @@ export function CaseStatusPage() {
     } catch {
       setError(t('error.generic'));
       setDeleting(false);
+    }
+  };
+
+  const handleOpenContactPrompt = (referralId) => {
+    setSharingContactId(referralId);
+    setContactMethod('phone');
+    setContactValue('');
+    setContactError('');
+  };
+
+  const handleSendContact = async (referralId) => {
+    if (!contactValue.trim()) {
+      setContactError(t('caseStatus.contactRequired'));
+      return;
+    }
+    setSendingContact(true);
+    setContactError('');
+    try {
+      await apiClient.shareReferralContact(referralId, {
+        contactMethod,
+        contactValue,
+      });
+      setSharingContactId(null);
+      setContactValue('');
+      await loadCase();
+    } catch {
+      setError(t('error.generic'));
+    } finally {
+      setSendingContact(false);
     }
   };
 
@@ -206,19 +240,34 @@ export function CaseStatusPage() {
                     />
                     <ToggleRow
                       label={t('consent.shareContact')}
+                      sublabel={t('consent.shareContactHint')}
                       checked={proposalConsent.contact}
                       onChange={(v) => setProposalConsent((p) => ({ ...p, contact: v }))}
                     />
                     {proposalConsent.contact ? (
-                      <input
-                        type="text"
-                        className="field-input"
-                        placeholder={t('consent.contactPlaceholder')}
-                        value={proposalConsent.contactValue}
-                        onChange={(e) =>
-                          setProposalConsent((p) => ({ ...p, contactValue: e.target.value }))
-                        }
-                      />
+                      <div className="stack-8">
+                        <select
+                          aria-label={t('consent.contactMethod')}
+                          className="field-select"
+                          value={proposalConsent.contactMethod}
+                          onChange={(e) =>
+                            setProposalConsent((p) => ({ ...p, contactMethod: e.target.value }))
+                          }
+                        >
+                          <option value="phone">{t('consent.methodPhone')}</option>
+                          <option value="sms">{t('consent.methodSms')}</option>
+                          <option value="callback">{t('consent.methodSafeWord')}</option>
+                        </select>
+                        <input
+                          type="text"
+                          className="field-input"
+                          placeholder={t('consent.contactPlaceholder')}
+                          value={proposalConsent.contactValue}
+                          onChange={(e) =>
+                            setProposalConsent((p) => ({ ...p, contactValue: e.target.value }))
+                          }
+                        />
+                      </div>
                     ) : null}
                     <div className="stack-8">
                       <Button
@@ -289,6 +338,107 @@ export function CaseStatusPage() {
                         {new Date(ref.updatedAt).toLocaleString()}
                       </span>
                     </div>
+
+                    {/* Prompt to share contact once org has received/accepted the referral */}
+                    {(ref.status === 'accepted' ||
+                      ref.status === 'in_progress' ||
+                      ref.status === 'clarification_requested') &&
+                    !ref.hasSharedContact ? (
+                      <div
+                        className="stack-12"
+                        style={{
+                          padding: 'var(--space-12)',
+                          borderRadius: 'var(--radius-8)',
+                          backgroundColor: 'var(--color-primary-50)',
+                          border: '1px solid var(--color-primary-100)',
+                        }}
+                      >
+                        <p className="text-body" style={{ fontWeight: 500 }}>
+                          {ref.status === 'clarification_requested'
+                            ? t('caseStatus.contactPromptClarify', { org: orgName })
+                            : t('caseStatus.contactPromptAccepted', { org: orgName })}
+                        </p>
+
+                        {sharingContactId === ref.id ? (
+                          <div className="stack-12">
+                            {contactError ? <ErrorBanner>{contactError}</ErrorBanner> : null}
+
+                            <div className="field-group">
+                              <label htmlFor={`deferred-method-${ref.id}`} className="field-label">
+                                {t('consent.contactMethod')}
+                              </label>
+                              <select
+                                id={`deferred-method-${ref.id}`}
+                                className="field-select"
+                                value={contactMethod}
+                                onChange={(e) => setContactMethod(e.target.value)}
+                              >
+                                <option value="phone">{t('consent.methodPhone')}</option>
+                                <option value="sms">{t('consent.methodSms')}</option>
+                                <option value="callback">{t('consent.methodSafeWord')}</option>
+                              </select>
+                            </div>
+
+                            <div className="field-group">
+                              <label htmlFor={`deferred-value-${ref.id}`} className="field-label">
+                                {t('consent.contactValue')}
+                              </label>
+                              <input
+                                id={`deferred-value-${ref.id}`}
+                                type="text"
+                                className="field-input"
+                                placeholder={t('consent.contactPlaceholder')}
+                                value={contactValue}
+                                onChange={(e) => {
+                                  setContactValue(e.target.value);
+                                  setContactError('');
+                                }}
+                              />
+                            </div>
+
+                            <div className="stack-8">
+                              <Button
+                                variant="primary"
+                                size="md"
+                                fullWidth
+                                loading={sendingContact}
+                                onClick={() => handleSendContact(ref.id)}
+                              >
+                                {t('caseStatus.sendContact')}
+                              </Button>
+                              <Button
+                                variant="tertiary"
+                                size="md"
+                                fullWidth
+                                disabled={sendingContact}
+                                onClick={() => setSharingContactId(null)}
+                              >
+                                {t('common.cancel')}
+                              </Button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div>
+                            <Button
+                              variant="primary"
+                              size="md"
+                              icon={<Phone size={16} aria-hidden="true" />}
+                              onClick={() => handleOpenContactPrompt(ref.id)}
+                            >
+                              {t('caseStatus.shareContactNow')}
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ) : ref.hasSharedContact && ref.status !== 'withdrawn' ? (
+                      <div
+                        className="row-8 text-caption"
+                        style={{ color: 'var(--color-success-700)', fontWeight: 600 }}
+                      >
+                        <CheckCircle2 size={16} aria-hidden="true" />
+                        <span>{t('caseStatus.contactSharedLabel')}</span>
+                      </div>
+                    ) : null}
 
                     {canWithdraw ? (
                       <div style={{ paddingTop: 'var(--space-8)', borderTop: '1px solid var(--color-neutral-300)' }}>
