@@ -1,0 +1,61 @@
+const bcrypt = require("bcrypt");
+const pool = require("../config/db");
+const env = require("../config/env");
+const { signStaffToken } = require("../middleware/auth");
+
+async function staffLogin(req, res, next) {
+  const { email, password } = req.body || {};
+  const cleanEmail = String(email || "").trim().toLowerCase();
+
+  if (!cleanEmail || !password) {
+    return res.status(401).json({ error: { code: "UNAUTHORIZED", message: "Invalid email or password" } });
+  }
+
+  try {
+    const userRes = await pool.query(
+      `SELECT id, full_name, email, password_hash, role, organization_id, is_active
+       FROM staff_users
+       WHERE LOWER(email) = $1`,
+      [cleanEmail]
+    );
+
+    if (userRes.rows.length === 0 || !userRes.rows[0].is_active) {
+      await bcrypt.compare(String(password), "$2b$10$abcdefghijklmnopqrstuvABCDEFGHIJKLMNOPQRSTUVWXYZ01234");
+      return res.status(401).json({ error: { code: "UNAUTHORIZED", message: "Invalid email or password" } });
+    }
+
+    const user = userRes.rows[0];
+    const ok = await bcrypt.compare(String(password), user.password_hash);
+    if (!ok) {
+      return res.status(401).json({ error: { code: "UNAUTHORIZED", message: "Invalid email or password" } });
+    }
+
+    const token = signStaffToken(user);
+    res.cookie("staff_token", token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: env.nodeEnv === "production",
+      maxAge: 8 * 60 * 60 * 1000,
+    });
+
+    return res.status(200).json({
+      role: user.role,
+      name: user.full_name,
+      organizationId: user.organization_id,
+      email: user.email,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+function staffLogout(req, res) {
+  res.clearCookie("staff_token");
+  res.status(200).json({ ok: true });
+}
+
+function getMe(req, res) {
+  res.status(200).json(req.staff);
+}
+
+module.exports = { staffLogin, staffLogout, getMe };
