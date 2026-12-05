@@ -135,17 +135,9 @@ export function AreaPage() {
           </div>
 
           {demoMode ? (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <div>
               <Button type="button" variant="secondary" size="sm" onClick={() => fillDemoArea('Bole')}>
-                {t('demo.fillMatchedArea')}
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => fillDemoArea('Akaky Kaliti')}
-              >
-                {t('demo.fillFallbackArea')}
+                {t('demo.fillButton')}
               </Button>
             </div>
           ) : null}

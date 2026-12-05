@@ -8,10 +8,7 @@ import { Button } from '../../components/Button';
 import { apiClient, getErrorMessage } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
 
-const DEMO_CASES = [
-  { key: 'caseMatched', caseCode: 'K7M2-X9QD-4T', pin: '482916' },
-  { key: 'caseQueue', caseCode: 'P4N8-W3VR-9H', pin: '112233' },
-];
+const DEMO_CASE = { key: 'caseMatched', caseCode: 'K7M2-X9QD-4T', pin: '482916' };
 
 export function CheckCasePage() {
   const { t } = useTranslation();
@@ -22,11 +19,10 @@ export function CheckCasePage() {
   const [revealed, setRevealed] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
-  const [showDemos, setShowDemos] = useState(false);
 
-  const fillDemoCase = (demoCase) => {
-    setCaseCode(demoCase.caseCode);
-    setPin(demoCase.pin);
+  const fillDemoCase = () => {
+    setCaseCode(DEMO_CASE.caseCode);
+    setPin(DEMO_CASE.pin);
     setRevealed(true);
     setErrorMsg('');
   };
@@ -113,48 +109,19 @@ export function CheckCasePage() {
         />
       </form>
 
-      <div>
-        <button
-          type="button"
-          onClick={() => setShowDemos((v) => !v)}
-          className="text-caption"
-          style={{
-            border: 'none',
-            background: 'transparent',
-            padding: '8px 0',
-            minHeight: 44,
-            textDecoration: 'underline',
-            color: 'var(--color-neutral-500)',
-          }}
-        >
-          {t('demo.caseTitle')}
-        </button>
-
-        {(demoMode || showDemos) ? (
-          <div
-            className="stack-8"
-            style={{
-              padding: 'var(--space-12)',
-              borderRadius: 'var(--radius-12)',
-              border: '1px solid var(--color-neutral-200)',
-              backgroundColor: 'var(--color-neutral-50)',
-            }}
+      {demoMode ? (
+        <div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            fullWidth
+            onClick={fillDemoCase}
           >
-            {DEMO_CASES.map((demoCase) => (
-              <Button
-                key={demoCase.key}
-                type="button"
-                variant="secondary"
-                size="sm"
-                fullWidth
-                onClick={() => fillDemoCase(demoCase)}
-              >
-                {t(`demo.${demoCase.key}`)}
-              </Button>
-            ))}
-          </div>
-        ) : null}
-      </div>
+            {t(`demo.${DEMO_CASE.key}`)}
+          </Button>
+        </div>
+      ) : null}
     </SurvivorLayout>
   );
 }

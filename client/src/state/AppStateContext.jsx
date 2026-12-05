@@ -30,8 +30,8 @@ export function AppStateProvider({ children }) {
   const [staffUser, setStaffUser] = useState(null);
   const [theme, setTheme] = useState('light');
   const [demoMode, setDemoMode] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('demo') === '1';
+    if (typeof window === 'undefined') return true;
+    return new URLSearchParams(window.location.search).get('demo') !== '0';
   });
   const inactivityTimer = useRef(null);
 

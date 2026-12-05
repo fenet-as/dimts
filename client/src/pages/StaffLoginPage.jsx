@@ -11,7 +11,6 @@ import { useAppState } from '../state/AppStateContext';
 
 const DEMO_STAFF_ACCOUNTS = [
   { key: 'staffClinic', email: 'org1@demo.example', password: 'demo' },
-  { key: 'staffLegal', email: 'org2@demo.example', password: 'demo' },
   { key: 'staffCoordinator', email: 'coordinator@demo.example', password: 'demo' },
   { key: 'staffAdmin', email: 'admin@demo.example', password: 'demo' },
 ];
@@ -133,7 +132,7 @@ export function StaffLoginPage() {
           <span className="text-caption" style={{ fontWeight: 600 }}>
             {t('demo.staffTitle')}
           </span>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {DEMO_STAFF_ACCOUNTS.map((acc) => (
               <Button
                 key={acc.key}
