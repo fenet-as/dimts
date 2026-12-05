@@ -1,0 +1,26 @@
+databases:
+  - name: gbv-referral-db
+    plan: free
+    databaseName: gbv_referral
+    user: gbv_user
+
+services:
+  - type: web
+    name: gbv-referral-web
+    runtime: node
+    plan: free
+    branch: app
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gbv-referral-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FIELD_ENCRYPTION_KEY
+        generateValue: true

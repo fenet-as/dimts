@@ -294,4 +294,8 @@ test("2. Coordinator fallback proposal + survivor consent + PIN lockout + Admin 
   const auditRes = await req("/admin/audit-logs", { headers: { Cookie: adminCookie } });
   assert.equal(auditRes.status, 200);
   assert.ok(auditRes.data.some((l) => l.action === "ORG_APPROVED"));
+
+  // Clean up test organization & staff user created in test 2
+  await pool.query(`DELETE FROM staff_users WHERE email = 'testakaky@example.org'`);
+  await pool.query(`DELETE FROM organizations WHERE id = $1`, [regRes.data.id]);
 });

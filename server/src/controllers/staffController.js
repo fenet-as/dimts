@@ -1,6 +1,5 @@
 const bcrypt = require("bcrypt");
 const pool = require("../config/db");
-const env = require("../config/env");
 const { signStaffToken } = require("../middleware/auth");
 
 async function staffLogin(req, res, next) {
@@ -42,10 +41,11 @@ async function staffLogin(req, res, next) {
     }
 
     const token = signStaffToken(user);
+    const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
     res.cookie("staff_token", token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: env.nodeEnv === "production",
+      secure: isHttps,
       maxAge: 8 * 60 * 60 * 1000,
     });
 

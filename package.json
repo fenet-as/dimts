@@ -1,0 +1,8 @@
+{
+  "name": "gbv-referral-app",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix client install --no-audit --no-fund && npm --prefix client run build && npm --prefix server install --no-audit --no-fund",
+    "start": "npm --prefix server start"
+  }
+}
