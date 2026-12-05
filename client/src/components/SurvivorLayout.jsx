@@ -6,7 +6,6 @@ export function SurvivorLayout({
   showBack = false,
   onBack,
   showExitTooltip = false,
-  showEmergencyStrip = true,
   wide = false,
 }) {
   return (
@@ -16,7 +15,6 @@ export function SurvivorLayout({
           showBack={showBack}
           onBack={onBack}
           showExitTooltip={showExitTooltip}
-          showEmergencyStrip={showEmergencyStrip}
         />
         <main className="survivor-main">{children}</main>
         {stickyFooter ? <div className="survivor-sticky-actions">{stickyFooter}</div> : null}

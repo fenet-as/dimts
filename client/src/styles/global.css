@@ -181,6 +181,18 @@ html:lang(am) .text-body {
 }
 
 @media (min-width: 720px) {
+  .survivor-shell {
+    padding: var(--space-24) var(--space-16);
+  }
+
+  .survivor-column {
+    min-height: calc(100dvh - 48px);
+    border-radius: var(--radius-16);
+    border: 1px solid var(--color-neutral-300);
+    box-shadow: var(--shadow-1);
+    overflow: clip;
+  }
+
   .survivor-column.wide .survivor-main {
     padding: var(--space-32);
   }

@@ -29,7 +29,7 @@ export function EmergencyPage() {
   ];
 
   return (
-    <SurvivorLayout showBack onBack={() => navigate(-1)} showEmergencyStrip={false}>
+    <SurvivorLayout showBack onBack={() => navigate(-1)}>
       <div className="stack-8">
         <h1 className="text-h1">{t('emergency.title')}</h1>
         <p className="text-body" style={{ color: 'var(--color-neutral-700)' }}>

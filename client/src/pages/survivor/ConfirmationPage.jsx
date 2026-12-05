@@ -36,7 +36,7 @@ export function ConfirmationPage() {
           style={{
             width: 48,
             height: 48,
-            borderRadius: 'var(--radius-full)',
+            borderRadius: 'var(--radius-12)',
             backgroundColor: 'var(--color-success-50)',
             color: 'var(--color-success-700)',
             display: 'inline-flex',
