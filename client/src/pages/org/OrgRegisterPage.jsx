@@ -7,11 +7,20 @@ import { LanguageToggle } from '../../components/LanguageToggle';
 import { ThemeToggle } from '../../components/ThemeToggle';
 import { apiClient } from '../../api/client';
 
+const DEFAULT_SERVICES = [
+  { id: 'medical', icon: 'stethoscope' },
+  { id: 'legal', icon: 'scale' },
+  { id: 'psychological', icon: 'heart-handshake' },
+  { id: 'shelter', icon: 'house' },
+  { id: 'protection', icon: 'shield' },
+];
+
 export function OrgRegisterPage() {
   const { t, i18n } = useTranslation();
   const isAm = i18n.language === 'am';
 
-  const [meta, setMeta] = useState({ services: [], areas: [] });
+  const [meta, setMeta] = useState({ services: DEFAULT_SERVICES, areas: [] });
+  const [metaError, setMetaError] = useState(false);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [contactPhone, setContactPhone] = useState('');
@@ -24,8 +33,40 @@ export function OrgRegisterPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const loadMeta = () => {
+    setMetaError(false);
+    apiClient
+      .getMeta()
+      .then((data) => {
+        setMeta({
+          services: data.services?.length ? data.services : DEFAULT_SERVICES,
+          areas: data.areas || [],
+        });
+      })
+      .catch(() => {
+        setMetaError(true);
+      });
+  };
+
   useEffect(() => {
-    apiClient.getMeta().then(setMeta);
+    let active = true;
+    apiClient
+      .getMeta()
+      .then((data) => {
+        if (active) {
+          setMeta({
+            services: data.services?.length ? data.services : DEFAULT_SERVICES,
+            areas: data.areas || [],
+          });
+          setMetaError(false);
+        }
+      })
+      .catch(() => {
+        if (active) setMetaError(true);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const subcities = meta.areas.filter((a) => a.parent_id !== null);
@@ -103,6 +144,9 @@ export function OrgRegisterPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="stack-16">
+              {metaError ? (
+                <ErrorBanner onRetry={loadMeta}>{t('error.generic')}</ErrorBanner>
+              ) : null}
               {error ? <ErrorBanner>{error}</ErrorBanner> : null}
 
               <div className="field-group">
