@@ -16,7 +16,7 @@ export function SupportPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isEditing = searchParams.get('edit') === '1';
-  const { intake, updateIntake } = useAppState();
+  const { intake, updateIntake, demoMode } = useAppState();
   const [showError, setShowError] = useState(false);
 
   const toggleService = (id) => {
@@ -55,17 +55,19 @@ export function SupportPage() {
       <div className="stack-8">
         <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
           <h1 className="text-h1">{t('support.title')}</h1>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              setShowError(false);
-              updateIntake({ services: ['medical', 'legal'] });
-            }}
-          >
-            {t('demo.fillButton')}
-          </Button>
+          {demoMode ? (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setShowError(false);
+                updateIntake({ services: ['medical', 'legal'] });
+              }}
+            >
+              {t('demo.fillButton')}
+            </Button>
+          ) : null}
         </div>
         <p className="text-caption">{t('support.helper')}</p>
       </div>

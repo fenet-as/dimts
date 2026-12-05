@@ -18,7 +18,7 @@ export function DetailsPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isEditing = searchParams.get('edit') === '1';
-  const { intake, updateIntake } = useAppState();
+  const { intake, updateIntake, demoMode } = useAppState();
   const [categories, setCategories] = useState([]);
   const [uploadError, setUploadError] = useState('');
   const [processingImages, setProcessingImages] = useState(false);
@@ -69,13 +69,6 @@ export function DetailsPage() {
   };
 
   const handleSkip = () => {
-    updateIntake({
-      categoryId: null,
-      description: '',
-      images: [],
-      contactMethod: '',
-      contactValue: '',
-    });
     navigate('/intake/review');
   };
 
@@ -83,8 +76,6 @@ export function DetailsPage() {
     const phys = categories.find((c) => c.code === 'physical') || categories[0];
     updateIntake({
       description: 'Looking for a quiet morning medical consultation and confidential legal guidance.',
-      contactMethod: 'phone',
-      contactValue: '+251 911 000 123',
       categoryId: phys ? phys.id : intake.categoryId,
     });
   };
@@ -109,9 +100,11 @@ export function DetailsPage() {
       <div className="stack-8">
         <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
           <h1 className="text-h1">{t('details.title')}</h1>
-          <Button type="button" variant="secondary" size="sm" onClick={handleFillDemo}>
-            {t('demo.fillButton')}
-          </Button>
+          {demoMode ? (
+            <Button type="button" variant="secondary" size="sm" onClick={handleFillDemo}>
+              {t('demo.fillButton')}
+            </Button>
+          ) : null}
         </div>
         <p className="text-caption">{t('details.helper')}</p>
       </div>
@@ -214,50 +207,6 @@ export function DetailsPage() {
                 </button>
               </div>
             ))}
-          </div>
-        ) : null}
-      </div>
-
-      {/* Optional contact way */}
-      <div className="stack-12">
-        <div className="stack-8" style={{ gap: 4 }}>
-          <label htmlFor="intake-contact-method" className="field-label">
-            {t('details.contactLabel')}
-          </label>
-          <p className="text-caption">{t('details.contactHelper')}</p>
-        </div>
-
-        <select
-          id="intake-contact-method"
-          className="field-select"
-          value={intake.contactMethod}
-          onChange={(e) => {
-            const nextMethod = e.target.value;
-            updateIntake({
-              contactMethod: nextMethod,
-              contactValue: nextMethod ? intake.contactValue : '',
-            });
-          }}
-        >
-          <option value="">{t('details.contactNone')}</option>
-          <option value="phone">{t('consent.methodPhone')}</option>
-          <option value="sms">{t('consent.methodSms')}</option>
-          <option value="callback">{t('consent.methodSafeWord')}</option>
-        </select>
-
-        {intake.contactMethod ? (
-          <div className="field-group">
-            <label htmlFor="intake-contact-value" className="field-label">
-              {t('consent.contactValue')}
-            </label>
-            <input
-              id="intake-contact-value"
-              type="text"
-              className="field-input"
-              placeholder={t('consent.contactPlaceholder')}
-              value={intake.contactValue}
-              onChange={(e) => updateIntake({ contactValue: e.target.value })}
-            />
           </div>
         ) : null}
       </div>

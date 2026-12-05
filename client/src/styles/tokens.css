@@ -14,7 +14,7 @@
 
   --color-neutral-900: #292532; /* Dark Charcoal (Primary text) */
   --color-neutral-700: #534C5E;
-  --color-neutral-500: #77717F; /* Muted Gray (Secondary text) */
+  --color-neutral-500: #655E6E; /* Muted Gray (>= 4.5:1 on surfaces) */
   --color-neutral-300: #E9E1EF; /* Soft Lavender Gray (Borders) */
   --color-neutral-100: #F6F1FA;
   --color-neutral-50: #FFFCF8;  /* Warm Cream (Main background) */

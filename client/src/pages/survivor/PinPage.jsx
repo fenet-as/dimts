@@ -6,7 +6,7 @@ import { ProgressDots } from '../../components/ProgressDots';
 import { PinInput } from '../../components/PinInput';
 import { InfoBanner, ErrorBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
-import { apiClient } from '../../api/client';
+import { apiClient, getErrorMessage } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
 
 function generateRandomPin() {
@@ -16,7 +16,7 @@ function generateRandomPin() {
 export function PinPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { intake, updateIntake } = useAppState();
+  const { intake, updateIntake, demoMode } = useAppState();
   const [pin, setPin] = useState(intake.pin || '');
   const [confirmPin, setConfirmPin] = useState(intake.pin || '');
   const [revealed, setRevealed] = useState(false);
@@ -64,8 +64,8 @@ export function PinPage() {
         selectedOrgs: [],
       });
       navigate('/intake/matches');
-    } catch {
-      setErrorMsg(t('error.generic'));
+    } catch (err) {
+      setErrorMsg(getErrorMessage(err, t));
     } finally {
       setSubmitting(false);
     }
@@ -126,9 +126,11 @@ export function PinPage() {
           <Button variant="tertiary" size="md" onClick={handleGenerate}>
             {t('pin.generate')}
           </Button>
-          <Button variant="secondary" size="md" onClick={handleFillDemoPin}>
-            {t('demo.fillDemoPin')}
-          </Button>
+          {demoMode ? (
+            <Button variant="secondary" size="md" onClick={handleFillDemoPin}>
+              {t('demo.fillDemoPin')}
+            </Button>
+          ) : null}
         </div>
       </div>
 

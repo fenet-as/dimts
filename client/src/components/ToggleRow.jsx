@@ -23,8 +23,10 @@ export function ToggleRow({ label, sublabel = '', checked, disabled = false, onC
           className={`toggle-track ${checked ? 'on' : ''}`}
           onClick={() => onChange(!checked)}
         >
-          <span className="toggle-thumb">
-            {checked ? <Check size={14} strokeWidth={3} aria-hidden="true" /> : null}
+          <span className="toggle-pill">
+            <span className="toggle-thumb">
+              {checked ? <Check size={14} strokeWidth={3} aria-hidden="true" /> : null}
+            </span>
           </span>
         </button>
         <span className="toggle-state-text">{checked ? t('common.on') : t('common.off')}</span>

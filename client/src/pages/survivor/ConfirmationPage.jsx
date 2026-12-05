@@ -1,17 +1,17 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { CaseCodeDisplay } from '../../components/CaseCodeDisplay';
 import { StatusBadge } from '../../components/StatusBadge';
-import { InfoBanner } from '../../components/Banners';
+import { InfoBanner, WarningBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
 import { useAppState } from '../../state/AppStateContext';
 
 export function ConfirmationPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { intake, resetSurvivorState } = useAppState();
+  const { intake, resetSurvivorState, triggerQuickExit } = useAppState();
 
   const handleDone = () => {
     resetSurvivorState();
@@ -22,11 +22,20 @@ export function ConfirmationPage() {
     <SurvivorLayout
       stickyFooter={
         <>
-          <Button variant="primary" size="lg" fullWidth onClick={handleDone}>
-            {t('common.done')}
+          <Button
+            variant="primary"
+            size="lg"
+            fullWidth
+            icon={<LogOut size={18} aria-hidden="true" />}
+            onClick={triggerQuickExit}
+          >
+            {t('nav.quickExit')}
           </Button>
-          <Button variant="tertiary" size="lg" fullWidth onClick={() => navigate('/case/status')}>
+          <Button variant="secondary" size="lg" fullWidth onClick={() => navigate('/case/status')}>
             {t('confirmation.checkCaseNow')}
+          </Button>
+          <Button variant="tertiary" size="lg" fullWidth onClick={handleDone}>
+            {t('common.done')}
           </Button>
         </>
       }
@@ -55,6 +64,8 @@ export function ConfirmationPage() {
       {intake.caseCode ? (
         <CaseCodeDisplay caseCode={intake.caseCode} pin={intake.pin} />
       ) : null}
+
+      <WarningBanner>{t('confirmation.quickExitHint')}</WarningBanner>
 
       {intake.coordinatorRequested || intake.needsCoordinator ? (
         <InfoBanner>{t('confirmation.coordinatorQueued')}</InfoBanner>

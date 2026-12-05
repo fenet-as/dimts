@@ -7,20 +7,19 @@ import { ServiceIcon } from '../../components/ServiceIcon';
 import { ToggleRow } from '../../components/ToggleRow';
 import { PrivacyNote, ErrorBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
-import { apiClient } from '../../api/client';
+import { apiClient, getErrorMessage } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
 
 function buildInitialConsents(selectedOrgs, intake) {
-  const hasIntakeContact = Boolean(intake.contactMethod && intake.contactValue?.trim());
   const map = {};
   for (const item of selectedOrgs) {
     const key = `${item.organization.id}:${item.service}`;
     map[key] = {
-      area: true, // Defaults off except area (Figma Spec 5.3 S8)
+      area: true, // Least sharing by default: only area + requested service
       category: false,
       description: false,
       images: false,
-      contact: hasIntakeContact,
+      contact: false,
       contactMethod: intake.contactMethod || 'phone',
       contactValue: intake.contactValue || '',
     };
@@ -106,8 +105,8 @@ export function ConsentPage() {
         })),
       });
       navigate('/intake/confirmation');
-    } catch {
-      setError(t('error.generic'));
+    } catch (err) {
+      setError(getErrorMessage(err, t));
     } finally {
       setSubmitting(false);
     }
@@ -203,12 +202,15 @@ export function ConsentPage() {
                   textAlign: 'left',
                 }}
               >
-                <div className="stack-8" style={{ gap: 6 }}>
+                <div className="stack-8" style={{ gap: 6, minWidth: 0 }}>
                   <span className="service-pill" style={{ alignSelf: 'flex-start' }}>
                     <ServiceIcon service={item.service} size={14} />
                     <span>{t(`help.${item.service}`)}</span>
                   </span>
                   <span className="text-h3">{orgName}</span>
+                  {!isOpen ? (
+                    <span className="text-caption">{summarize(c, item.service)}</span>
+                  ) : null}
                 </div>
                 {isOpen ? <ChevronUp size={20} aria-hidden="true" /> : <ChevronDown size={20} aria-hidden="true" />}
               </button>

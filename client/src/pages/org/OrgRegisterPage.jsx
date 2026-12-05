@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
 import { InfoBanner, ErrorBanner } from '../../components/Banners';
+import { DimtsLogo } from '../../components/DimtsLogo';
 import { LanguageToggle } from '../../components/LanguageToggle';
 import { ThemeToggle } from '../../components/ThemeToggle';
-import { apiClient } from '../../api/client';
+import { apiClient, getErrorMessage } from '../../api/client';
 
 const DEFAULT_SERVICES = [
   { id: 'medical', icon: 'stethoscope' },
@@ -98,19 +99,19 @@ export function OrgRegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Please enter your organization name.');
+      setError(t('staff.org.regErrName'));
       return;
     }
     if (!contactEmail.trim() || password.length < 4) {
-      setError('Please enter a staff email and password (at least 4 characters).');
+      setError(t('staff.org.regErrCreds'));
       return;
     }
     if (selectedServices.length === 0) {
-      setError('Please select at least one service offered.');
+      setError(t('staff.org.regErrServices'));
       return;
     }
     if (selectedAreas.length === 0) {
-      setError('Please select at least one area served.');
+      setError(t('staff.org.regErrAreas'));
       return;
     }
     setLoading(true);
@@ -128,7 +129,7 @@ export function OrgRegisterPage() {
       });
       setSubmitted(true);
     } catch (err) {
-      setError(err?.message || t('error.generic'));
+      setError(getErrorMessage(err, t));
     } finally {
       setLoading(false);
     }
@@ -149,7 +150,15 @@ export function OrgRegisterPage() {
 
         <div className="panel-card stack-16">
           <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
-            <h1 className="text-h1">{t('staff.org.regTitle')}</h1>
+            <div className="stack-8" style={{ gap: 6 }}>
+              <div className="row-8">
+                <DimtsLogo size={28} />
+                <span className="text-label" style={{ color: 'var(--color-link)', fontWeight: 700 }}>
+                  {t('app.title')}
+                </span>
+              </div>
+              <h1 className="text-h1">{t('staff.org.regTitle')}</h1>
+            </div>
             {!submitted ? (
               <Button type="button" variant="secondary" size="sm" onClick={handleFillDemo}>
                 {t('demo.fillButton')}
@@ -178,7 +187,7 @@ export function OrgRegisterPage() {
               {error ? <ErrorBanner>{error}</ErrorBanner> : null}
 
               <div className="field-group">
-                <label htmlFor="org-name" className="field-label">Organization name</label>
+                <label htmlFor="org-name" className="field-label">{t('staff.org.regName')}</label>
                 <input
                   id="org-name"
                   className="field-input"
@@ -189,7 +198,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="org-desc" className="field-label">Services description</label>
+                <label htmlFor="org-desc" className="field-label">{t('staff.org.regDesc')}</label>
                 <textarea
                   id="org-desc"
                   className="field-textarea"
@@ -199,7 +208,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="org-phone" className="field-label">Contact phone</label>
+                <label htmlFor="org-phone" className="field-label">{t('staff.org.regPhone')}</label>
                 <input
                   id="org-phone"
                   className="field-input"
@@ -210,7 +219,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="org-email" className="field-label">Staff contact email</label>
+                <label htmlFor="org-email" className="field-label">{t('staff.org.regEmail')}</label>
                 <input
                   id="org-email"
                   type="email"
@@ -222,7 +231,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="org-password" className="field-label">Staff account password</label>
+                <label htmlFor="org-password" className="field-label">{t('staff.org.regPassword')}</label>
                 <input
                   id="org-password"
                   type="password"
@@ -235,7 +244,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="org-address" className="field-label">General area / address hint</label>
+                <label htmlFor="org-address" className="field-label">{t('staff.org.regAddress')}</label>
                 <input
                   id="org-address"
                   className="field-input"
@@ -245,7 +254,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="stack-8">
-                <span className="field-label">Services offered</span>
+                <span className="field-label">{t('staff.org.regServices')}</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {meta.services.map((s) => {
                     const active = selectedServices.includes(s.id);
@@ -264,7 +273,7 @@ export function OrgRegisterPage() {
               </div>
 
               <div className="stack-8">
-                <span className="field-label">Areas served</span>
+                <span className="field-label">{t('staff.org.regAreas')}</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {subcities.map((a) => {
                     const active = selectedAreas.includes(a.id);
@@ -283,7 +292,7 @@ export function OrgRegisterPage() {
               </div>
 
               <Button type="submit" variant="primary" size="lg" fullWidth loading={loading}>
-                {t('common.continue')}
+                {t('staff.org.regSubmit')}
               </Button>
             </form>
           )}

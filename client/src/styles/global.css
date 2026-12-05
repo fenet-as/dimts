@@ -226,13 +226,13 @@ html:lang(am) .text-body {
 
   .survivor-sidebar {
     position: fixed;
-    top: 64px;
+    top: 117px;
     left: 0;
     right: 0;
     bottom: 0;
     width: 100%;
     height: auto;
-    z-index: 45;
+    z-index: 25;
     display: none;
     overflow-y: auto;
   }

@@ -70,7 +70,7 @@
     "eyebrow": "Confidential · Anonymous · Free",
     "heroTitle": "Your safety and support, on your terms.",
     "heroBody": "Connect confidentially with verified medical, legal, counselling, shelter, and protection services. No account or personal name is required, and nothing is shared without your consent.",
-    "enterHub": "Get Help Now",
+    "enterHub": "Browse Support Options",
     "howTitle": "How it works",
     "step1Title": "Choose what you need",
     "step1Desc": "Select support types and your general area—never an exact address.",
@@ -180,7 +180,7 @@
     "summaryPrefix": "This organization will see:",
     "summaryNothing": "only that a request for {{service}} was made",
     "privacy": "Each organization only receives the exact items switched On above. You can withdraw consent at any time.",
-    "understandCheck": "I understand what will be shared",
+    "understandCheck": "I agree to send only the items turned On above",
     "agreeAndSend": "Agree and send"
   },
   "confirmation": {
@@ -305,13 +305,27 @@
       "fieldContact": "Contact info",
       "regTitle": "Organization Registration",
       "regNotice": "Organizations must be verified by an administrator before appearing in matches or receiving referrals.",
-      "regSubmitted": "Registration submitted. Status: Pending verification."
+      "regSubmitted": "Registration submitted. Status: Pending verification.",
+      "regSubmit": "Submit registration",
+      "regName": "Organization name",
+      "regDesc": "Services description",
+      "regPhone": "Contact phone",
+      "regEmail": "Staff contact email",
+      "regPassword": "Staff account password",
+      "regAddress": "General area / address hint",
+      "regServices": "Services offered",
+      "regAreas": "Areas served",
+      "regErrName": "Please enter your organization name.",
+      "regErrCreds": "Please enter a staff email and password (at least 4 characters).",
+      "regErrServices": "Please select at least one service offered.",
+      "regErrAreas": "Please select at least one area served."
     },
     "coordinator": {
       "navQueue": "Fallback Queue",
       "navFollowup": "Pending Proposals",
       "auditBanner": "Privacy notice: All views and actions are logged. Descriptions and contact details are hidden.",
       "queueTitle": "Coordinator Review Queue",
+      "emptyQueue": "No cases are currently waiting in the coordinator queue.",
       "colAge": "Age",
       "colArea": "Area",
       "colServices": "Services needed",
@@ -348,6 +362,8 @@
     "caseMatched": "Fill Matched Case (K7M2-X9QD-4T)",
     "caseQueue": "Fill Coordinator Queue (P4N8-W3VR-9H)",
     "orgRegFilled": "Demo details filled (password: demo). Sign in at Staff Login after Admin approves.",
-    "fillContact": "Fill demo contact"
+    "fillContact": "Fill demo contact",
+    "modeOff": "Demo shortcuts: Off",
+    "modeOn": "Demo shortcuts: On"
   }
 }

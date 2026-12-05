@@ -13,7 +13,7 @@ export function AreaPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const isEditing = searchParams.get('edit') === '1';
-  const { intake, updateIntake } = useAppState();
+  const { intake, updateIntake, demoMode } = useAppState();
   const [areas, setAreas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -134,19 +134,21 @@ export function AreaPage() {
             </select>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            <Button type="button" variant="secondary" size="sm" onClick={() => fillDemoArea('Bole')}>
-              {t('demo.fillMatchedArea')}
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => fillDemoArea('Akaky Kaliti')}
-            >
-              {t('demo.fillFallbackArea')}
-            </Button>
-          </div>
+          {demoMode ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+              <Button type="button" variant="secondary" size="sm" onClick={() => fillDemoArea('Bole')}>
+                {t('demo.fillMatchedArea')}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => fillDemoArea('Akaky Kaliti')}
+              >
+                {t('demo.fillFallbackArea')}
+              </Button>
+            </div>
+          ) : null}
         </div>
       )}
 

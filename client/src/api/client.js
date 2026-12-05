@@ -12,18 +12,30 @@ async function request(path, { method = 'GET', body, auth = 'none' } = {}) {
     headers.Authorization = `Bearer ${survivorToken}`;
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    method,
-    headers,
-    credentials: 'include',
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      method,
+      headers,
+      credentials: 'include',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw { code: 'OFFLINE', message: 'Network error' };
+  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw data.error || { code: 'REQUEST_FAILED', message: 'Request failed' };
   }
   return data;
+}
+
+export function getErrorMessage(err, t) {
+  if (err?.code === 'OFFLINE' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+    return t('error.offline');
+  }
+  return err?.message || t('error.generic');
 }
 
 const httpClient = {

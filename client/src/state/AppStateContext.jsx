@@ -29,7 +29,15 @@ export function AppStateProvider({ children }) {
   const [quickExitTooltipSeen, setQuickExitTooltipSeen] = useState(false);
   const [staffUser, setStaffUser] = useState(null);
   const [theme, setTheme] = useState('light');
+  const [demoMode, setDemoMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('demo') === '1';
+  });
   const inactivityTimer = useRef(null);
+
+  const toggleDemoMode = useCallback(() => {
+    setDemoMode((prev) => !prev);
+  }, []);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -109,6 +117,8 @@ export function AppStateProvider({ children }) {
         setStaffUser,
         theme,
         toggleTheme,
+        demoMode,
+        toggleDemoMode,
       }}
     >
       {children}

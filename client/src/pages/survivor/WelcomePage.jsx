@@ -3,37 +3,43 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
 import { DimtsLogo } from '../../components/DimtsLogo';
+import { SafetyStrip } from '../../components/SafetyStrip';
 import { LanguageToggle } from '../../components/LanguageToggle';
 import { ThemeToggle } from '../../components/ThemeToggle';
+import { useAppState } from '../../state/AppStateContext';
 
 export function WelcomePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { demoMode, toggleDemoMode } = useAppState();
 
   return (
     <div className="welcome-shell">
-      <header className="welcome-header">
-        <div className="welcome-header-inner">
-          <Link to="/" className="row-8" style={{ textDecoration: 'none' }}>
-            <DimtsLogo size={36} />
-            <span className="app-bar-title">{t('app.title')}</span>
-          </Link>
-
-          <nav className="welcome-nav-links" aria-label={t('app.title')}>
-            <Link to="/hub" className="welcome-nav-link">
-              {t('nav.hub')}
+      <div className="app-bar-sticky">
+        <SafetyStrip />
+        <header className="welcome-header">
+          <div className="welcome-header-inner">
+            <Link to="/" className="row-8" style={{ textDecoration: 'none' }}>
+              <DimtsLogo size={36} />
+              <span className="app-bar-title">{t('app.title')}</span>
             </Link>
-            <Link to="/staff/login" className="welcome-nav-link">
-              {t('nav.staffPortal')}
-            </Link>
-          </nav>
 
-          <div className="row-8">
-            <ThemeToggle />
-            <LanguageToggle />
+            <nav className="welcome-nav-links" aria-label={t('app.title')}>
+              <Link to="/hub" className="welcome-nav-link">
+                {t('nav.hub')}
+              </Link>
+              <Link to="/staff/login" className="welcome-nav-link">
+                {t('nav.staffPortal')}
+              </Link>
+            </nav>
+
+            <div className="row-8">
+              <ThemeToggle />
+              <LanguageToggle />
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       <main className="welcome-main">
         <section className="welcome-hero">
@@ -163,9 +169,24 @@ export function WelcomePage() {
       <footer className="welcome-footer">
         <div className="welcome-footer-inner">
           <p className="text-caption" style={{ margin: 0 }}>{t('common.syntheticNotice')}</p>
-          <div className="row-12">
+          <div className="row-12" style={{ flexWrap: 'wrap', alignItems: 'center' }}>
             <Link to="/hub" className="text-label">{t('nav.hub')}</Link>
             <Link to="/staff/login" className="text-label">{t('nav.staffPortal')}</Link>
+            <button
+              type="button"
+              onClick={toggleDemoMode}
+              className="text-caption"
+              style={{
+                border: 'none',
+                background: 'transparent',
+                padding: '8px 4px',
+                minHeight: 44,
+                textDecoration: 'underline',
+                color: demoMode ? 'var(--color-link)' : 'var(--color-neutral-500)',
+              }}
+            >
+              {demoMode ? t('demo.modeOn') : t('demo.modeOff')}
+            </button>
           </div>
         </div>
       </footer>

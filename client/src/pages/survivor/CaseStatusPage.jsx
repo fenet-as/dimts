@@ -20,7 +20,7 @@ function maskCaseCode(code) {
 export function CaseStatusPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const { resetSurvivorState } = useAppState();
+  const { resetSurvivorState, demoMode } = useAppState();
   const isAm = i18n.language === 'am';
 
   const [report, setReport] = useState(null);
@@ -542,18 +542,20 @@ export function CaseStatusPage() {
                                 <label htmlFor={`deferred-value-${ref.id}`} className="field-label">
                                   {t('consent.contactValue')}
                                 </label>
-                                <Button
-                                  type="button"
-                                  variant="tertiary"
-                                  size="sm"
-                                  onClick={() => {
-                                    setContactMethod('phone');
-                                    setContactValue('+251 911 000 123');
-                                    setContactError('');
-                                  }}
-                                >
-                                  {t('demo.fillContact')}
-                                </Button>
+                                {demoMode ? (
+                                  <Button
+                                    type="button"
+                                    variant="tertiary"
+                                    size="sm"
+                                    onClick={() => {
+                                      setContactMethod('phone');
+                                      setContactValue('+251 911 000 123');
+                                      setContactError('');
+                                    }}
+                                  >
+                                    {t('demo.fillContact')}
+                                  </Button>
+                                ) : null}
                               </div>
                               <input
                                 id={`deferred-value-${ref.id}`}

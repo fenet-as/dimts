@@ -5,7 +5,7 @@ import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { PinInput } from '../../components/PinInput';
 import { ErrorBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
-import { apiClient } from '../../api/client';
+import { apiClient, getErrorMessage } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
 
 const DEMO_CASES = [
@@ -16,12 +16,13 @@ const DEMO_CASES = [
 export function CheckCasePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { updateIntake } = useAppState();
+  const { updateIntake, demoMode } = useAppState();
   const [caseCode, setCaseCode] = useState('');
   const [pin, setPin] = useState('');
   const [revealed, setRevealed] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showDemos, setShowDemos] = useState(false);
 
   const fillDemoCase = (demoCase) => {
     setCaseCode(demoCase.caseCode);
@@ -41,6 +42,8 @@ export function CheckCasePage() {
     } catch (err) {
       if (err?.code === 'LOCKED') {
         setErrorMsg(t('checkCase.errorLocked'));
+      } else if (err?.code === 'OFFLINE') {
+        setErrorMsg(getErrorMessage(err, t));
       } else {
         setErrorMsg(t('checkCase.errorGeneric'));
       }
@@ -110,32 +113,47 @@ export function CheckCasePage() {
         />
       </form>
 
-      <div
-        className="stack-8"
-        style={{
-          padding: 'var(--space-12)',
-          borderRadius: 'var(--radius-12)',
-          border: '1px solid var(--color-neutral-200)',
-          backgroundColor: 'var(--color-neutral-50)',
-        }}
-      >
-        <span className="text-caption" style={{ fontWeight: 600 }}>
+      <div>
+        <button
+          type="button"
+          onClick={() => setShowDemos((v) => !v)}
+          className="text-caption"
+          style={{
+            border: 'none',
+            background: 'transparent',
+            padding: '8px 0',
+            minHeight: 44,
+            textDecoration: 'underline',
+            color: 'var(--color-neutral-500)',
+          }}
+        >
           {t('demo.caseTitle')}
-        </span>
-        <div className="stack-8">
-          {DEMO_CASES.map((demoCase) => (
-            <Button
-              key={demoCase.key}
-              type="button"
-              variant="secondary"
-              size="sm"
-              fullWidth
-              onClick={() => fillDemoCase(demoCase)}
-            >
-              {t(`demo.${demoCase.key}`)}
-            </Button>
-          ))}
-        </div>
+        </button>
+
+        {(demoMode || showDemos) ? (
+          <div
+            className="stack-8"
+            style={{
+              padding: 'var(--space-12)',
+              borderRadius: 'var(--radius-12)',
+              border: '1px solid var(--color-neutral-200)',
+              backgroundColor: 'var(--color-neutral-50)',
+            }}
+          >
+            {DEMO_CASES.map((demoCase) => (
+              <Button
+                key={demoCase.key}
+                type="button"
+                variant="secondary"
+                size="sm"
+                fullWidth
+                onClick={() => fillDemoCase(demoCase)}
+              >
+                {t(`demo.${demoCase.key}`)}
+              </Button>
+            ))}
+          </div>
+        ) : null}
       </div>
     </SurvivorLayout>
   );
