@@ -24,12 +24,6 @@ export function WelcomePage() {
             <Link to="/hub" className="welcome-nav-link">
               {t('nav.hub')}
             </Link>
-            <Link to="/case/check" className="welcome-nav-link">
-              {t('nav.checkCase')}
-            </Link>
-            <Link to="/emergency" className="welcome-nav-link">
-              {t('nav.emergencyInfo')}
-            </Link>
             <Link to="/staff/login" className="welcome-nav-link">
               {t('nav.staffPortal')}
             </Link>
