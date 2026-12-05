@@ -10,7 +10,8 @@ import { Button } from '../../components/Button';
 import { apiClient } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
 
-function buildInitialConsents(selectedOrgs) {
+function buildInitialConsents(selectedOrgs, intake) {
+  const hasIntakeContact = Boolean(intake.contactMethod && intake.contactValue?.trim());
   const map = {};
   for (const item of selectedOrgs) {
     const key = `${item.organization.id}:${item.service}`;
@@ -19,9 +20,9 @@ function buildInitialConsents(selectedOrgs) {
       category: false,
       description: false,
       images: false,
-      contact: false,
-      contactMethod: 'phone',
-      contactValue: '',
+      contact: hasIntakeContact,
+      contactMethod: intake.contactMethod || 'phone',
+      contactValue: intake.contactValue || '',
     };
   }
   return map;
@@ -34,7 +35,7 @@ export function ConsentPage() {
   const isAm = i18n.language === 'am';
 
   const selectedOrgs = intake.selectedOrgs || [];
-  const [consents, setConsents] = useState(() => buildInitialConsents(selectedOrgs));
+  const [consents, setConsents] = useState(() => buildInitialConsents(selectedOrgs, intake));
   const [expandedKey, setExpandedKey] = useState(() =>
     selectedOrgs[0] ? `${selectedOrgs[0].organization.id}:${selectedOrgs[0].service}` : ''
   );

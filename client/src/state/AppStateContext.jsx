@@ -8,6 +8,8 @@ const INITIAL_INTAKE = {
   categoryId: null,
   description: '',
   images: [], // array of { id, name, dataUrl } stored in memory only with EXIF stripped
+  contactMethod: '',
+  contactValue: '',
   pin: '',
   caseCode: '',
   survivorToken: null,

@@ -199,6 +199,31 @@ export function ReviewReportPage() {
               </p>
             )}
           </div>
+
+          <div className="stack-8">
+            <span className="text-label" style={{ color: 'var(--color-neutral-700)' }}>
+              {t('details.contactLabel')}
+            </span>
+            <p
+              className="text-body"
+              style={{
+                color:
+                  intake.contactMethod && intake.contactValue
+                    ? 'var(--color-neutral-900)'
+                    : 'var(--color-neutral-500)',
+              }}
+            >
+              {intake.contactMethod && intake.contactValue
+                ? `${
+                    intake.contactMethod === 'phone'
+                      ? t('consent.methodPhone')
+                      : intake.contactMethod === 'sms'
+                      ? t('consent.methodSms')
+                      : t('consent.methodSafeWord')
+                  }: ${intake.contactValue}`
+                : t('review.notAdded')}
+            </p>
+          </div>
         </section>
       </div>
 

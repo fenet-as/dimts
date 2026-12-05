@@ -96,6 +96,9 @@
     "removePhoto": "Remove image",
     "photoLimitError": "You can attach up to 4 images.",
     "photoTypeError": "Please choose valid image files (JPG, PNG, or WebP).",
+    "contactLabel": "Safe way to contact you (optional)",
+    "contactHelper": "Leave empty if you prefer not to share a contact yet. You can also add one later after an organization receives your request.",
+    "contactNone": "Do not add now (wait until later)",
     "privacy": "Nothing written or uploaded here is shared with any organization unless you turn it on in the consent review step."
   },
   "review": {
