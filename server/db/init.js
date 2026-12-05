@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const pool = require("../src/config/db");
-const { seedDemoUsersAndCase } = require("./bootstrap");
+const { seedConfiguredStaff } = require("./bootstrap");
 
 async function initDb() {
   const schemaSql = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
@@ -30,13 +30,12 @@ async function initDb() {
     `);
     await client.query(schemaSql);
 
-    console.log("Applying seed.sql...");
+    console.log("Applying reference data (seed.sql)...");
     await client.query(seedSql);
 
-    console.log("Seeding synthetic staff accounts and demo case...");
-    await seedDemoUsersAndCase(client);
+    await seedConfiguredStaff(client);
 
-    console.log("Database initialized and seeded successfully.");
+    console.log("Database initialized cleanly.");
   } finally {
     client.release();
     await pool.end();

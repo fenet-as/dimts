@@ -14,4 +14,12 @@ module.exports = {
     user: process.env.DB_USER || "postgres",
     password: process.env.DB_PASSWORD || "postgres",
   },
+  staffBootstrap: {
+    adminEmail: (process.env.ADMIN_EMAIL || "").trim().toLowerCase(),
+    adminPassword: process.env.ADMIN_PASSWORD || "",
+    adminName: (process.env.ADMIN_NAME || "Platform Admin").trim(),
+    coordinatorEmail: (process.env.COORDINATOR_EMAIL || "").trim().toLowerCase(),
+    coordinatorPassword: process.env.COORDINATOR_PASSWORD || "",
+    coordinatorName: (process.env.COORDINATOR_NAME || "Referral Coordinator").trim(),
+  },
 };
