@@ -1,0 +1,191 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Button } from '../../components/Button';
+import { InfoBanner, ErrorBanner } from '../../components/Banners';
+import { LanguageToggle } from '../../components/LanguageToggle';
+import { apiClient } from '../../api/client';
+
+export function OrgRegisterPage() {
+  const { t, i18n } = useTranslation();
+  const isAm = i18n.language === 'am';
+
+  const [meta, setMeta] = useState({ services: [], areas: [] });
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [addressHint, setAddressHint] = useState('');
+  const [selectedServices, setSelectedServices] = useState([]);
+  const [selectedAreas, setSelectedAreas] = useState([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    apiClient.getMeta().then(setMeta);
+  }, []);
+
+  const subcities = meta.areas.filter((a) => a.parent_id !== null);
+
+  const toggleItem = (list, setList, val) => {
+    setList(list.includes(val) ? list.filter((x) => x !== val) : [...list, val]);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!name.trim() || selectedServices.length === 0 || selectedAreas.length === 0) {
+      setError(t('error.generic'));
+      return;
+    }
+    setLoading(true);
+    setError('');
+    try {
+      await apiClient.registerOrganization({
+        name,
+        description,
+        contactPhone,
+        contactEmail,
+        addressHint,
+        services: selectedServices,
+        areaIds: selectedAreas,
+      });
+      setSubmitted(true);
+    } catch {
+      setError(t('error.generic'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div style={{ minHeight: '100dvh', backgroundColor: 'var(--color-neutral-50)', padding: 'var(--space-24)' }}>
+      <div style={{ maxWidth: 640, margin: '0 auto' }} className="stack-16">
+        <div className="row-between">
+          <Link to="/staff/login" className="text-label">
+            ← {t('staff.loginTitle')}
+          </Link>
+          <LanguageToggle />
+        </div>
+
+        <div className="panel-card stack-16">
+          <h1 className="text-h1">{t('staff.org.regTitle')}</h1>
+          <InfoBanner>{t('staff.org.regNotice')}</InfoBanner>
+
+          {submitted ? (
+            <div className="stack-12">
+              <div className="banner" style={{ backgroundColor: 'var(--color-success-50)' }}>
+                {t('staff.org.regSubmitted')}
+              </div>
+              <Link to="/staff/login">
+                <Button variant="primary" size="md">
+                  {t('staff.loginTitle')}
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="stack-16">
+              {error ? <ErrorBanner>{error}</ErrorBanner> : null}
+
+              <div className="field-group">
+                <label htmlFor="org-name" className="field-label">Organization name</label>
+                <input
+                  id="org-name"
+                  className="field-input"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="org-desc" className="field-label">Services description</label>
+                <textarea
+                  id="org-desc"
+                  className="field-textarea"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="org-phone" className="field-label">Contact phone</label>
+                <input
+                  id="org-phone"
+                  className="field-input"
+                  required
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value)}
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="org-email" className="field-label">Staff contact email</label>
+                <input
+                  id="org-email"
+                  type="email"
+                  className="field-input"
+                  required
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="org-address" className="field-label">General area / address hint</label>
+                <input
+                  id="org-address"
+                  className="field-input"
+                  value={addressHint}
+                  onChange={(e) => setAddressHint(e.target.value)}
+                />
+              </div>
+
+              <div className="stack-8">
+                <span className="field-label">Services offered</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {meta.services.map((s) => {
+                    const active = selectedServices.includes(s.id);
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={`filter-chip ${active ? 'active' : ''}`}
+                        onClick={() => toggleItem(selectedServices, setSelectedServices, s.id)}
+                      >
+                        {t(`help.${s.id}`)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="stack-8">
+                <span className="field-label">Areas served</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {subcities.map((a) => {
+                    const active = selectedAreas.includes(a.id);
+                    return (
+                      <button
+                        key={a.id}
+                        type="button"
+                        className={`filter-chip ${active ? 'active' : ''}`}
+                        onClick={() => toggleItem(selectedAreas, setSelectedAreas, a.id)}
+                      >
+                        {isAm && a.name_am ? a.name_am : a.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Button type="submit" variant="primary" size="lg" fullWidth loading={loading}>
+                {t('common.continue')}
+              </Button>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

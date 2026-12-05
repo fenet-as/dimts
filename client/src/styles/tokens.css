@@ -1,0 +1,70 @@
+:root {
+  /* Color tokens */
+  --color-primary-700: #0F6B66;
+  --color-primary-600: #138A83;
+  --color-primary-500: #1A9A92;
+  --color-primary-100: #CDEBE8;
+  --color-primary-50: #E8F5F4;
+
+  --color-neutral-900: #1F2933;
+  --color-neutral-700: #3E4C59;
+  --color-neutral-500: #6B7785;
+  --color-neutral-300: #CBD2D9;
+  --color-neutral-100: #F1F4F6;
+  --color-neutral-50: #F8FAFB;
+  --color-white: #FFFFFF;
+
+  --color-exit-600: #B3261E;
+  --color-exit-700: #931D16;
+
+  --color-accent-700: #B45309;
+  --color-accent-50: #FEF3E2;
+
+  --color-success-700: #1E7A4C;
+  --color-success-50: #E6F4EC;
+
+  --color-info-700: #1D5FA8;
+  --color-info-50: #E7F0FA;
+
+  --color-error-700: #B3261E;
+  --color-error-50: #FDECEA;
+
+  /* Spacing tokens (4px scale) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Radius tokens */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation tokens */
+  --shadow-1: 0 1px 2px rgba(31, 41, 51, 0.08);
+  --shadow-2: 0 8px 24px rgba(31, 41, 51, 0.16);
+
+  /* Typography */
+  --font-sans: 'Noto Sans', 'Noto Sans Ethiopic', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Focus ring */
+  --focus-ring: 2px solid var(--color-info-700);
+  --focus-offset: 2px;
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-sheet: 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-sheet: 0ms;
+  }
+}
