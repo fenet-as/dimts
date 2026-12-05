@@ -2,7 +2,6 @@ import { ChevronLeft, Menu, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { DimtsLogo } from './DimtsLogo';
-import { SafetyStrip } from './SafetyStrip';
 import { LanguageToggle } from './LanguageToggle';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -25,7 +24,6 @@ export function AppBar({
 
   return (
     <header className="app-bar-sticky">
-      <SafetyStrip />
       <div className="app-bar">
         <div className="app-bar-left">
           {onToggleMenu ? (

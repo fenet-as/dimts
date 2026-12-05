@@ -1,15 +1,20 @@
+import { useState } from 'react';
 import { FileCheck2, FilePlus2, LayoutGrid, Phone } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { AppBar } from './AppBar';
 import { DimtsLogo } from './DimtsLogo';
 
 export function SurvivorLayout({
   children,
   stickyFooter = null,
+  showBack = false,
+  onBack,
   wide = false,
 }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
     { to: '/hub', label: t('nav.hub'), Icon: LayoutGrid, match: (p) => p === '/hub' },
@@ -35,11 +40,12 @@ export function SurvivorLayout({
 
   return (
     <div className="survivor-shell">
-      <aside className="survivor-sidebar">
+      <aside className={`survivor-sidebar ${menuOpen ? 'mobile-open' : ''}`}>
         <Link
           to="/"
           className="staff-sidebar-header"
           style={{ gap: 'var(--space-8)', textDecoration: 'none' }}
+          onClick={() => setMenuOpen(false)}
         >
           <DimtsLogo size={34} variant="sidebar" />
           <span className="text-h3 staff-sidebar-brand" style={{ fontSize: 16 }}>
@@ -55,6 +61,7 @@ export function SurvivorLayout({
                 key={to}
                 to={to}
                 className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
+                onClick={() => setMenuOpen(false)}
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{label}</span>
@@ -65,6 +72,12 @@ export function SurvivorLayout({
       </aside>
 
       <div className="survivor-main-wrap">
+        <AppBar
+          showBack={showBack}
+          onBack={onBack}
+          menuOpen={menuOpen}
+          onToggleMenu={() => setMenuOpen((v) => !v)}
+        />
         <div className={`survivor-column ${wide ? 'wide' : ''}`}>
           <main className="survivor-main">{children}</main>
           {stickyFooter ? <div className="survivor-sticky-actions">{stickyFooter}</div> : null}
