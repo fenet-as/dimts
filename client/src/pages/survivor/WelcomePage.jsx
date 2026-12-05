@@ -2,6 +2,7 @@ import { ArrowRight, Building2, Globe, Lock, Shield, SlidersHorizontal } from 'l
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
+import { DimtsLogo } from '../../components/DimtsLogo';
 import { LanguageToggle } from '../../components/LanguageToggle';
 import { ThemeToggle } from '../../components/ThemeToggle';
 
@@ -14,9 +15,7 @@ export function WelcomePage() {
       <header className="welcome-header">
         <div className="welcome-header-inner">
           <Link to="/" className="row-8" style={{ textDecoration: 'none' }}>
-            <span className="app-bar-brand-mark" aria-hidden="true">
-              <Shield size={18} strokeWidth={2.2} />
-            </span>
+            <DimtsLogo size={36} />
             <span className="app-bar-title">{t('app.title')}</span>
           </Link>
 

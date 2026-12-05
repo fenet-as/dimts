@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from './LanguageToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { Button } from './Button';
+import { DimtsLogo } from './DimtsLogo';
 import { apiClient } from '../api/client';
 import { useAppState } from '../state/AppStateContext';
 
@@ -39,7 +40,8 @@ export function StaffLayout({ title, children }) {
   return (
     <div className="staff-shell">
       <aside className="staff-sidebar">
-        <div className="staff-sidebar-header">
+        <div className="staff-sidebar-header" style={{ gap: 'var(--space-8)' }}>
+          <DimtsLogo size={34} variant="sidebar" />
           <span className="text-h3 staff-sidebar-brand">{t('app.title')}</span>
         </div>
 

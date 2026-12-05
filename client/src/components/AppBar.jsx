@@ -1,6 +1,7 @@
-import { ChevronLeft, Menu, Shield, X } from 'lucide-react';
+import { ChevronLeft, Menu, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { DimtsLogo } from './DimtsLogo';
 import { LanguageToggle } from './LanguageToggle';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -49,9 +50,7 @@ export function AppBar({
           ) : null}
 
           <Link to="/" className="row-8" style={{ textDecoration: 'none', minWidth: 0 }}>
-            <span className="app-bar-brand-mark app-bar-desktop-hide" aria-hidden="true">
-              <Shield size={18} strokeWidth={2.2} />
-            </span>
+            <DimtsLogo size={34} className="app-bar-desktop-hide" />
             <span className="app-bar-title">{t('app.title')}</span>
           </Link>
         </div>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';
 import { ErrorBanner } from '../components/Banners';
+import { DimtsLogo } from '../components/DimtsLogo';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { apiClient } from '../api/client';
@@ -76,9 +77,12 @@ export function StaffLoginPage() {
 
         <div className="panel-card stack-16">
           <div className="stack-8">
-            <span className="text-label" style={{ color: 'var(--color-link)' }}>
-              {t('app.title')}
-            </span>
+            <div className="row-8">
+              <DimtsLogo size={32} />
+              <span className="text-label" style={{ color: 'var(--color-link)', fontWeight: 700 }}>
+                {t('app.title')}
+              </span>
+            </div>
             <h1 className="text-h1">{t('staff.loginTitle')}</h1>
           </div>
 

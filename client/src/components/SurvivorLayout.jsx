@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { FileCheck2, FilePlus2, LayoutGrid, Phone, Shield } from 'lucide-react';
+import { FileCheck2, FilePlus2, LayoutGrid, Phone } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppBar } from './AppBar';
+import { DimtsLogo } from './DimtsLogo';
 
 export function SurvivorLayout({
   children,
@@ -46,22 +47,7 @@ export function SurvivorLayout({
           style={{ gap: 'var(--space-8)', textDecoration: 'none' }}
           onClick={() => setMenuOpen(false)}
         >
-          <span
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: 'var(--radius-8)',
-              backgroundColor: 'rgba(255, 255, 255, 0.16)',
-              color: 'var(--color-on-primary)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-            aria-hidden="true"
-          >
-            <Shield size={18} strokeWidth={2.2} />
-          </span>
+          <DimtsLogo size={34} variant="sidebar" />
           <span className="text-h3 staff-sidebar-brand" style={{ fontSize: 16 }}>
             {t('app.title')}
           </span>
