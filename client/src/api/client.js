@@ -89,7 +89,7 @@ export const apiClient = {
     };
   },
 
-  async createReport({ categoryId = null, description = '', areaId, services, language = 'am', pin }) {
+  async createReport({ categoryId = null, description = '', images = [], areaId, services, language = 'am', pin }) {
     await delay(180);
     const id = `rep-${Date.now()}`;
     const caseCode = generateCaseCode();
@@ -101,6 +101,7 @@ export const apiClient = {
       pin,
       categoryId,
       description,
+      images,
       areaId: Number(areaId),
       services,
       language,
@@ -211,6 +212,7 @@ export const apiClient = {
       areaNameAm: area?.name_am,
       services: report.services,
       hasDescription: Boolean(report.description),
+      imageCount: (report.images || []).length,
       hasCategory: Boolean(report.categoryId),
       inCoordinatorQueue: store.coordinatorQueue.some((q) => q.reportId === report.id && q.state === 'open'),
       referrals,
@@ -242,6 +244,7 @@ export const apiClient = {
         consent: {
           shareCategory: Boolean(sel.consent.category),
           shareDescription: Boolean(sel.consent.description),
+          shareImages: Boolean(sel.consent.images),
           shareArea: Boolean(sel.consent.area),
           shareContact: Boolean(sel.consent.contact),
           contactMethod: sel.consent.contact ? sel.consent.contactMethod || 'phone' : null,
@@ -278,6 +281,7 @@ export const apiClient = {
     ref.consent = {
       shareCategory: Boolean(consentData.category),
       shareDescription: Boolean(consentData.description),
+      shareImages: Boolean(consentData.images),
       shareArea: Boolean(consentData.area),
       shareContact: Boolean(consentData.contact),
       contactMethod: consentData.contact ? consentData.contactMethod || 'phone' : null,
@@ -428,6 +432,7 @@ export const apiClient = {
       // Explicitly null when not consented -> UI renders "Not shared by survivor"
       category: category ? { label_en: category.label_en, label_am: category.label_am } : null,
       description: r.consent.shareDescription && rep ? rep.description || null : null,
+      images: r.consent.shareImages && rep ? rep.images || [] : null,
       area: area ? { name: area.name, name_am: area.name_am } : null,
       contactMethod: r.consent.shareContact ? r.consent.contactMethod : null,
       contactValue: r.consent.shareContact ? r.consent.contactValue : null,

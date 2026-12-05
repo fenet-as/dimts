@@ -1,19 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ImagePlus, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { ProgressDots } from '../../components/ProgressDots';
 import { ChoiceCard } from '../../components/ChoiceCard';
-import { PrivacyNote } from '../../components/Banners';
+import { ErrorBanner, PrivacyNote } from '../../components/Banners';
 import { Button } from '../../components/Button';
 import { apiClient } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
+import { processImageSafely } from '../../utils/stripImageMetadata';
+
+const MAX_IMAGES = 4;
 
 export function DetailsPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { intake, updateIntake } = useAppState();
   const [categories, setCategories] = useState([]);
+  const [uploadError, setUploadError] = useState('');
+  const [processingImages, setProcessingImages] = useState(false);
+  const fileInputRef = useRef(null);
   const isAm = i18n.language === 'am';
 
   useEffect(() => {
@@ -26,8 +33,41 @@ export function DetailsPage() {
     };
   }, []);
 
+  const currentImages = intake.images || [];
+
+  const handleFilesSelected = async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (files.length === 0) return;
+
+    setUploadError('');
+    if (currentImages.length + files.length > MAX_IMAGES) {
+      setUploadError(t('details.photoLimitError'));
+      return;
+    }
+
+    setProcessingImages(true);
+    try {
+      const processed = [];
+      for (const file of files) {
+        const clean = await processImageSafely(file);
+        processed.push(clean);
+      }
+      updateIntake({ images: [...currentImages, ...processed] });
+    } catch {
+      setUploadError(t('details.photoTypeError'));
+    } finally {
+      setProcessingImages(false);
+    }
+  };
+
+  const removeImage = (id) => {
+    setUploadError('');
+    updateIntake({ images: currentImages.filter((img) => img.id !== id) });
+  };
+
   const handleSkip = () => {
-    updateIntake({ categoryId: null, description: '' });
+    updateIntake({ categoryId: null, description: '', images: [] });
     navigate('/intake/pin');
   };
 
@@ -53,6 +93,109 @@ export function DetailsPage() {
         <p className="text-caption">{t('details.helper')}</p>
       </div>
 
+      {/* Write her own case */}
+      <div className="field-group">
+        <label htmlFor="optional-notes" className="field-label">
+          {t('details.notesLabel')}
+        </label>
+        <textarea
+          id="optional-notes"
+          className="field-textarea"
+          style={{ minHeight: 140 }}
+          maxLength={2000}
+          placeholder={t('details.notesPlaceholder')}
+          value={intake.description}
+          onChange={(e) => updateIntake({ description: e.target.value })}
+        />
+        <div className="text-caption" style={{ textAlign: 'right' }}>
+          {t('details.counter', { count: intake.description.length })}
+        </div>
+      </div>
+
+      {/* Upload images if necessary */}
+      <div className="stack-12">
+        <div className="stack-8" style={{ gap: 4 }}>
+          <span className="field-label">{t('details.photosLabel')}</span>
+          <p className="text-caption">{t('details.photosHelper')}</p>
+        </div>
+
+        {uploadError ? <ErrorBanner>{uploadError}</ErrorBanner> : null}
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="sr-only"
+          aria-label={t('details.addPhotos')}
+          onChange={handleFilesSelected}
+        />
+
+        <div>
+          <Button
+            variant="secondary"
+            size="md"
+            loading={processingImages}
+            disabled={currentImages.length >= MAX_IMAGES}
+            icon={<ImagePlus size={18} aria-hidden="true" />}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            {t('details.addPhotos')} ({currentImages.length}/{MAX_IMAGES})
+          </Button>
+        </div>
+
+        {currentImages.length > 0 ? (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+              gap: 'var(--space-12)',
+            }}
+          >
+            {currentImages.map((img) => (
+              <div
+                key={img.id}
+                style={{
+                  position: 'relative',
+                  border: '1px solid var(--color-neutral-300)',
+                  borderRadius: 'var(--radius-12)',
+                  overflow: 'hidden',
+                  backgroundColor: 'var(--color-neutral-50)',
+                }}
+              >
+                <img
+                  src={img.dataUrl}
+                  alt={img.name}
+                  style={{ width: '100%', height: 112, objectFit: 'cover' }}
+                />
+                <button
+                  type="button"
+                  aria-label={`${t('details.removePhoto')}: ${img.name}`}
+                  onClick={() => removeImage(img.id)}
+                  style={{
+                    position: 'absolute',
+                    top: 6,
+                    right: 6,
+                    width: 36,
+                    height: 36,
+                    borderRadius: 'var(--radius-full)',
+                    border: 'none',
+                    backgroundColor: 'rgba(31, 41, 51, 0.8)',
+                    color: 'var(--color-white)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {/* Incident category */}
       <div className="stack-12">
         <span className="field-label">{t('details.categoryLabel')}</span>
         <div className="stack-8" role="radiogroup" aria-label={t('details.categoryLabel')}>
@@ -67,23 +210,6 @@ export function DetailsPage() {
               }
             />
           ))}
-        </div>
-      </div>
-
-      <div className="field-group">
-        <label htmlFor="optional-notes" className="field-label">
-          {t('details.notesLabel')}
-        </label>
-        <textarea
-          id="optional-notes"
-          className="field-textarea"
-          maxLength={2000}
-          placeholder={t('details.notesPlaceholder')}
-          value={intake.description}
-          onChange={(e) => updateIntake({ description: e.target.value })}
-        />
-        <div className="text-caption" style={{ textAlign: 'right' }}>
-          {t('details.counter', { count: intake.description.length })}
         </div>
       </div>
 

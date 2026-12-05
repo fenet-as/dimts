@@ -7,6 +7,7 @@ const INITIAL_INTAKE = {
   areaId: '',
   categoryId: null,
   description: '',
+  images: [], // array of { id, name, dataUrl } stored in memory only with EXIF stripped
   pin: '',
   caseCode: '',
   survivorToken: null,

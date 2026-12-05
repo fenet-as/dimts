@@ -150,6 +150,34 @@ export function OrgReferralDetailPage() {
               )}
               {renderField(t('staff.org.fieldDescription'), detail.description)}
               {renderField(
+                t('staff.org.fieldImages'),
+                detail.images && detail.images.length > 0 ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: 'var(--space-8)',
+                      justifyContent: 'flex-end',
+                    }}
+                  >
+                    {detail.images.map((img) => (
+                      <img
+                        key={img.id}
+                        src={img.dataUrl}
+                        alt={img.name}
+                        style={{
+                          width: 96,
+                          height: 96,
+                          objectFit: 'cover',
+                          borderRadius: 'var(--radius-8)',
+                          border: '1px solid var(--color-neutral-300)',
+                        }}
+                      />
+                    ))}
+                  </div>
+                ) : null
+              )}
+              {renderField(
                 t('staff.org.fieldContact'),
                 detail.contactValue ? `${detail.contactMethod}: ${detail.contactValue}` : null
               )}

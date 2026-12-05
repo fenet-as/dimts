@@ -18,6 +18,7 @@ function buildInitialConsents(selectedOrgs) {
       area: true, // Defaults off except area (Figma Spec 5.3 S8)
       category: false,
       description: false,
+      images: false,
       contact: false,
       contactMethod: 'phone',
       contactValue: '',
@@ -65,11 +66,14 @@ export function ConsentPage() {
     }));
   };
 
+  const imageCount = (intake.images || []).length;
+
   const summarize = (c, service) => {
     const parts = [];
     if (c.area) parts.push(t('consent.shareArea'));
     if (c.category) parts.push(t('consent.shareCategory'));
     if (c.description) parts.push(t('consent.shareDescription'));
+    if (c.images) parts.push(t('consent.shareImages', { count: imageCount }));
     if (c.contact) parts.push(t('consent.shareContact'));
     if (parts.length === 0) {
       return `${t('consent.summaryPrefix')} ${t('consent.summaryNothing', {
@@ -224,6 +228,12 @@ export function ConsentPage() {
                     disabled={!intake.description}
                     checked={c.description}
                     onChange={(val) => updateOrgConsent(key, { description: val })}
+                  />
+                  <ToggleRow
+                    label={t('consent.shareImages', { count: imageCount })}
+                    disabled={imageCount === 0}
+                    checked={c.images}
+                    onChange={(val) => updateOrgConsent(key, { images: val })}
                   />
                   <ToggleRow
                     label={t('consent.shareContact')}

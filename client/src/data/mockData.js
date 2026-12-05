@@ -229,6 +229,7 @@ export const INITIAL_REPORTS = [
     pin: '482916',
     categoryId: 1,
     description: 'Looking for a quiet morning appointment if possible.',
+    images: [],
     areaId: 11,
     services: ['medical', 'legal'],
     language: 'am',
@@ -241,6 +242,7 @@ export const INITIAL_REPORTS = [
     pin: '112233',
     categoryId: 8,
     description: '',
+    images: [],
     areaId: 14,
     services: ['medical', 'shelter'],
     language: 'am',
@@ -262,6 +264,7 @@ export const INITIAL_REFERRALS = [
     consent: {
       shareCategory: false,
       shareDescription: true,
+      shareImages: false,
       shareArea: true,
       shareContact: false,
       contactMethod: null,

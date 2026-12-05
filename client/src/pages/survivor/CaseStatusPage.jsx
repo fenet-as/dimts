@@ -32,6 +32,7 @@ export function CaseStatusPage() {
     area: true,
     category: false,
     description: false,
+    images: false,
     contact: false,
     contactMethod: 'phone',
     contactValue: '',
@@ -196,6 +197,12 @@ export function CaseStatusPage() {
                       disabled={!report.hasDescription}
                       checked={proposalConsent.description}
                       onChange={(v) => setProposalConsent((p) => ({ ...p, description: v }))}
+                    />
+                    <ToggleRow
+                      label={t('consent.shareImages', { count: report.imageCount || 0 })}
+                      disabled={!report.imageCount}
+                      checked={proposalConsent.images}
+                      onChange={(v) => setProposalConsent((p) => ({ ...p, images: v }))}
                     />
                     <ToggleRow
                       label={t('consent.shareContact')}

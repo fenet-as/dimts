@@ -47,6 +47,7 @@ export function PinPage() {
       const res = await apiClient.createReport({
         categoryId: intake.categoryId,
         description: intake.description,
+        images: intake.images || [],
         areaId: intake.areaId,
         services: intake.services,
         language: i18n.language === 'en' ? 'en' : 'am',
