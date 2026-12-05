@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, X } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { ProgressDots } from '../../components/ProgressDots';
@@ -16,6 +16,8 @@ const MAX_IMAGES = 4;
 export function DetailsPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isEditing = searchParams.get('edit') === '1';
   const { intake, updateIntake } = useAppState();
   const [categories, setCategories] = useState([]);
   const [uploadError, setUploadError] = useState('');
@@ -68,16 +70,16 @@ export function DetailsPage() {
 
   const handleSkip = () => {
     updateIntake({ categoryId: null, description: '', images: [] });
-    navigate('/intake/pin');
+    navigate('/intake/review');
   };
 
   return (
     <SurvivorLayout
       showBack
-      onBack={() => navigate('/intake/area')}
+      onBack={() => navigate(isEditing ? '/intake/review' : '/intake/area')}
       stickyFooter={
         <>
-          <Button variant="primary" size="lg" fullWidth onClick={() => navigate('/intake/pin')}>
+          <Button variant="primary" size="lg" fullWidth onClick={() => navigate('/intake/review')}>
             {t('common.continue')}
           </Button>
           <Button variant="tertiary" size="lg" fullWidth onClick={handleSkip}>
@@ -86,7 +88,7 @@ export function DetailsPage() {
         </>
       }
     >
-      <ProgressDots current={3} total={4} />
+      <ProgressDots current={3} total={5} />
 
       <div className="stack-8">
         <h1 className="text-h1">{t('details.title')}</h1>

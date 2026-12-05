@@ -98,6 +98,17 @@
     "photoTypeError": "Please choose valid image files (JPG, PNG, or WebP).",
     "privacy": "Nothing written or uploaded here is shared with any organization unless you turn it on in the consent review step."
   },
+  "review": {
+    "title": "Review your report",
+    "helper": "Check your details below and edit anything before continuing.",
+    "supportSection": "Support needed",
+    "areaSection": "Location / Area",
+    "detailsSection": "Your case & optional details",
+    "notAdded": "Not added",
+    "imagesAttached": "{{count}} image(s) attached",
+    "edit": "Edit",
+    "confirmContinue": "Looks right, continue"
+  },
   "pin": {
     "title": "Choose a PIN",
     "body": "You will use this PIN and a case code to come back and check your case. No one else can see it.",

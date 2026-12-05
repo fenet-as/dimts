@@ -72,7 +72,7 @@ export function PinPage() {
   return (
     <SurvivorLayout
       showBack
-      onBack={() => navigate('/intake/details')}
+      onBack={() => navigate('/intake/review')}
       stickyFooter={
         <Button
           variant="primary"
@@ -85,7 +85,7 @@ export function PinPage() {
         </Button>
       }
     >
-      <ProgressDots current={4} total={4} />
+      <ProgressDots current={5} total={5} />
 
       <div className="stack-8">
         <h1 className="text-h1">{t('pin.title')}</h1>

@@ -5,6 +5,7 @@ import { LandingPage } from './pages/survivor/LandingPage';
 import { SupportPage } from './pages/survivor/SupportPage';
 import { AreaPage } from './pages/survivor/AreaPage';
 import { DetailsPage } from './pages/survivor/DetailsPage';
+import { ReviewReportPage } from './pages/survivor/ReviewReportPage';
 import { PinPage } from './pages/survivor/PinPage';
 import { MatchesPage } from './pages/survivor/MatchesPage';
 import { CoordinatorHelpPage } from './pages/survivor/CoordinatorHelpPage';
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/intake/support" element={<SupportPage />} />
           <Route path="/intake/area" element={<AreaPage />} />
           <Route path="/intake/details" element={<DetailsPage />} />
+          <Route path="/intake/review" element={<ReviewReportPage />} />
           <Route path="/intake/pin" element={<PinPage />} />
           <Route path="/intake/matches" element={<MatchesPage />} />
           <Route path="/intake/coordinator-help" element={<CoordinatorHelpPage />} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { ProgressDots } from '../../components/ProgressDots';
@@ -11,6 +11,8 @@ import { useAppState } from '../../state/AppStateContext';
 export function AreaPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isEditing = searchParams.get('edit') === '1';
   const { intake, updateIntake } = useAppState();
   const [areas, setAreas] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -54,13 +56,13 @@ export function AreaPage() {
       setError(true);
       return;
     }
-    navigate('/intake/details');
+    navigate(isEditing ? '/intake/review' : '/intake/details');
   };
 
   return (
     <SurvivorLayout
       showBack
-      onBack={() => navigate('/intake/support')}
+      onBack={() => navigate(isEditing ? '/intake/review' : '/intake/support')}
       stickyFooter={
         <Button
           variant="primary"
@@ -73,7 +75,7 @@ export function AreaPage() {
         </Button>
       }
     >
-      <ProgressDots current={2} total={4} />
+      <ProgressDots current={2} total={5} />
 
       <div className="stack-8">
         <h1 className="text-h1">{t('area.title')}</h1>

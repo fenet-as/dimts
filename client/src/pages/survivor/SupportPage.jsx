@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { ProgressDots } from '../../components/ProgressDots';
@@ -14,6 +14,8 @@ const SUPPORT_OPTIONS = ['medical', 'legal', 'psychological', 'shelter', 'protec
 export function SupportPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isEditing = searchParams.get('edit') === '1';
   const { intake, updateIntake } = useAppState();
   const [showError, setShowError] = useState(false);
 
@@ -29,13 +31,13 @@ export function SupportPage() {
       setShowError(true);
       return;
     }
-    navigate('/intake/area');
+    navigate(isEditing ? '/intake/review' : '/intake/area');
   };
 
   return (
     <SurvivorLayout
       showBack
-      onBack={() => navigate('/')}
+      onBack={() => navigate(isEditing ? '/intake/review' : '/')}
       stickyFooter={
         <Button
           variant="primary"
@@ -48,7 +50,7 @@ export function SupportPage() {
         </Button>
       }
     >
-      <ProgressDots current={1} total={4} />
+      <ProgressDots current={1} total={5} />
 
       <div className="stack-8">
         <h1 className="text-h1">{t('support.title')}</h1>
