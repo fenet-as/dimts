@@ -2,10 +2,6 @@ import { ArrowRight, Building2, Globe, Lock, Shield, SlidersHorizontal } from 'l
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
-import { DimtsLogo } from '../../components/DimtsLogo';
-import { SafetyStrip } from '../../components/SafetyStrip';
-import { LanguageToggle } from '../../components/LanguageToggle';
-import { ThemeToggle } from '../../components/ThemeToggle';
 import { useAppState } from '../../state/AppStateContext';
 
 export function WelcomePage() {
@@ -15,32 +11,6 @@ export function WelcomePage() {
 
   return (
     <div className="welcome-shell">
-      <div className="app-bar-sticky">
-        <SafetyStrip />
-        <header className="welcome-header">
-          <div className="welcome-header-inner">
-            <Link to="/" className="row-8" style={{ textDecoration: 'none' }}>
-              <DimtsLogo size={36} />
-              <span className="app-bar-title">{t('app.title')}</span>
-            </Link>
-
-            <nav className="welcome-nav-links" aria-label={t('app.title')}>
-              <Link to="/hub" className="welcome-nav-link">
-                {t('nav.hub')}
-              </Link>
-              <Link to="/staff/login" className="welcome-nav-link">
-                {t('nav.staffPortal')}
-              </Link>
-            </nav>
-
-            <div className="row-8">
-              <ThemeToggle />
-              <LanguageToggle />
-            </div>
-          </div>
-        </header>
-      </div>
-
       <main className="welcome-main">
         <section className="welcome-hero">
           <div className="stack-24">
