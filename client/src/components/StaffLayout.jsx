@@ -1,4 +1,4 @@
-import { LogOut, Inbox, Building2, ListChecks, ShieldCheck, FileText, Clock } from 'lucide-react';
+import { LogOut, Inbox, Building2, ListChecks, ShieldCheck, FileText, Clock, CheckCircle2 } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from './LanguageToggle';
@@ -54,6 +54,13 @@ export function StaffLayout({ title, children }) {
             </NavLink>
           ))}
         </nav>
+
+        {staffUser?.role === 'org_staff' ? (
+          <div className="sidebar-verified-card">
+            <CheckCircle2 size={18} style={{ color: 'var(--color-success-700)', flexShrink: 0 }} aria-hidden="true" />
+            <span>{t('staff.org.verifiedBadge')}</span>
+          </div>
+        ) : null}
 
         <div className="staff-sidebar-footer">
           <div className="text-caption staff-sidebar-user">

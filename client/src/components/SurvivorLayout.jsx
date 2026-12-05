@@ -7,10 +7,11 @@ export function SurvivorLayout({
   onBack,
   showExitTooltip = false,
   showEmergencyStrip = true,
+  wide = false,
 }) {
   return (
     <div className="survivor-shell">
-      <div className="survivor-column">
+      <div className={`survivor-column ${wide ? 'wide' : ''}`}>
         <AppBar
           showBack={showBack}
           onBack={onBack}

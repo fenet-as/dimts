@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
@@ -115,6 +115,7 @@ export function ConsentPage() {
 
   return (
     <SurvivorLayout
+      wide
       showBack
       onBack={() => navigate('/intake/matches')}
       stickyFooter={
@@ -167,8 +168,9 @@ export function ConsentPage() {
 
       {error ? <ErrorBanner onRetry={handleSubmit}>{error}</ErrorBanner> : null}
 
-      <div className="stack-16">
-        {selectedOrgs.map((item) => {
+      <div className="split-main-aside">
+        <div className="stack-16">
+          {selectedOrgs.map((item) => {
           const key = `${item.organization.id}:${item.service}`;
           const c = consents[key];
           const isOpen = expandedKey === key;
@@ -300,9 +302,18 @@ export function ConsentPage() {
             </section>
           );
         })}
-      </div>
 
-      <PrivacyNote>{t('consent.privacy')}</PrivacyNote>
+          <PrivacyNote>{t('consent.privacy')}</PrivacyNote>
+        </div>
+
+        <aside className="consent-aside-card">
+          <span className="consent-shield-badge">
+            <ShieldCheck size={30} aria-hidden="true" />
+          </span>
+          <h2 className="text-h3">{t('consent.title')}</h2>
+          <p className="text-caption">{t('consent.lead')}</p>
+        </aside>
+      </div>
     </SurvivorLayout>
   );
 }

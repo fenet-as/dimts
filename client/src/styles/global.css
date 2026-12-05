@@ -159,7 +159,7 @@ html:lang(am) .text-body {
 
 .survivor-column {
   width: 100%;
-  max-width: 480px;
+  max-width: 560px;
   margin: 0 auto;
   min-height: 100dvh;
   background-color: var(--color-neutral-50);
@@ -168,12 +168,22 @@ html:lang(am) .text-body {
   box-shadow: 0 0 0 1px var(--color-neutral-300), var(--shadow-1);
 }
 
+.survivor-column.wide {
+  max-width: 980px;
+}
+
 .survivor-main {
   flex: 1;
   padding: var(--space-24) var(--space-16);
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
+}
+
+@media (min-width: 720px) {
+  .survivor-column.wide .survivor-main {
+    padding: var(--space-32);
+  }
 }
 
 .survivor-sticky-actions {

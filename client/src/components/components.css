@@ -893,3 +893,281 @@
 .staff-sidebar .btn-secondary:hover:not(:disabled) {
   background-color: rgba(255, 255, 255, 0.22);
 }
+
+
+/* Numbered horizontal stepper (matches reference layout) */
+.stepper-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.stepper-track {
+  display: flex;
+  align-items: center;
+}
+
+.stepper-item {
+  display: flex;
+  align-items: center;
+}
+
+.stepper-line {
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-neutral-300);
+  transition: background-color var(--transition-fast);
+}
+
+.stepper-line.active {
+  background-color: var(--color-primary-700);
+}
+
+.stepper-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-neutral-300);
+  background-color: var(--color-white);
+  color: var(--color-neutral-500);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.stepper-circle.done,
+.stepper-circle.current {
+  background-color: var(--color-primary-700);
+  border-color: var(--color-primary-700);
+  color: var(--color-white);
+}
+
+.stepper-circle.current {
+  box-shadow: 0 0 0 4px var(--color-primary-50);
+}
+
+/* Support 3x2 tile grid (2 columns on narrow mobile, 3 on tablet/desktop) */
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+@media (min-width: 520px) {
+  .support-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.choice-card.tile {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  min-height: 138px;
+  padding: var(--space-16) var(--space-12);
+  gap: var(--space-8);
+}
+
+.choice-card.tile.selected {
+  padding: 15px 11px;
+}
+
+.choice-card.tile .choice-card-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.choice-card.tile .choice-card-body {
+  align-items: center;
+}
+
+.choice-card.tile .text-h3 {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.choice-card.tile .choice-card-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Landing hero split + bottom emergency bar */
+.landing-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-24);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .landing-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-32);
+  }
+}
+
+.landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.landing-cta-row .btn {
+  flex: 1 1 180px;
+}
+
+.landing-visual-card {
+  border-radius: var(--radius-16);
+  background: linear-gradient(145deg, var(--color-primary-50) 0%, var(--color-dusty-pink-soft) 100%);
+  border: 1px solid var(--color-neutral-300);
+  padding: var(--space-24);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  box-shadow: var(--shadow-1);
+}
+
+.landing-emergency-bar {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-16);
+  padding: var(--space-16);
+  box-shadow: var(--shadow-1);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+@media (min-width: 680px) {
+  .landing-emergency-bar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-16);
+  }
+}
+
+.landing-emergency-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-12);
+  background-color: var(--color-primary-50);
+  text-decoration: none;
+  color: var(--color-neutral-900);
+  transition: background-color var(--transition-fast);
+}
+
+.landing-emergency-item:hover {
+  background-color: var(--color-primary-100);
+}
+
+/* Matches & Consent two-column layout */
+.split-main-aside {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-24);
+  align-items: start;
+}
+
+@media (min-width: 760px) {
+  .split-main-aside {
+    grid-template-columns: minmax(0, 1.55fr) 280px;
+  }
+}
+
+.consent-aside-card {
+  background: linear-gradient(160deg, var(--color-primary-50) 0%, var(--color-white) 100%);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-16);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-12);
+}
+
+.consent-shield-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-700);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(73, 53, 104, 0.22);
+}
+
+/* Organization Dashboard 3-card stat row & sidebar verified badge */
+.org-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .org-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.org-stat-card {
+  border-radius: var(--radius-16);
+  padding: var(--space-24);
+  border: 1px solid var(--color-neutral-300);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.org-stat-card.lavender {
+  background-color: var(--color-primary-50);
+}
+
+.org-stat-card.success {
+  background-color: var(--color-success-50);
+}
+
+.org-stat-card.warning {
+  background-color: var(--color-accent-50);
+}
+
+.org-stat-value {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+}
+
+.sidebar-verified-card {
+  margin: var(--space-12);
+  padding: var(--space-12);
+  border-radius: var(--radius-12);
+  background-color: var(--color-white);
+  color: var(--color-neutral-900);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 13px;
+  font-weight: 600;
+}

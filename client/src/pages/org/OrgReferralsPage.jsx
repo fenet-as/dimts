@@ -40,9 +40,38 @@ export function OrgReferralsPage() {
   const filtered =
     filter === 'all' ? referrals : referrals.filter((r) => r.status === filter);
 
+  const totalCount = referrals.length;
+  const acceptedCount = referrals.filter(
+    (r) => r.status === 'accepted' || r.status === 'in_progress' || r.status === 'resolved'
+  ).length;
+  const pendingCount = referrals.filter(
+    (r) => r.status === 'sent' || r.status === 'clarification_requested'
+  ).length;
+
   return (
     <StaffLayout title={t('staff.org.referralsTitle')}>
       <InfoBanner>{t('staff.org.consentNotice')}</InfoBanner>
+
+      <div className="org-stats-grid">
+        <div className="org-stat-card lavender">
+          <span className="org-stat-value">{totalCount}</span>
+          <span className="text-label" style={{ color: 'var(--color-primary-700)' }}>
+            {t('staff.org.statTotal')}
+          </span>
+        </div>
+        <div className="org-stat-card success">
+          <span className="org-stat-value">{acceptedCount}</span>
+          <span className="text-label" style={{ color: 'var(--color-success-700)' }}>
+            {t('staff.org.statAccepted')}
+          </span>
+        </div>
+        <div className="org-stat-card warning">
+          <span className="org-stat-value">{pendingCount}</span>
+          <span className="text-label" style={{ color: 'var(--color-accent-700)' }}>
+            {t('staff.org.statPending')}
+          </span>
+        </div>
+      </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {FILTERS.map((f) => (

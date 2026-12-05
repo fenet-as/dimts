@@ -1,9 +1,10 @@
+import { ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { ServiceIcon } from '../../components/ServiceIcon';
 import { OrgCard } from '../../components/OrgCard';
-import { WarningBanner } from '../../components/Banners';
+import { InfoBanner, WarningBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
 import { useAppState } from '../../state/AppStateContext';
 
@@ -34,6 +35,7 @@ export function MatchesPage() {
 
   return (
     <SurvivorLayout
+      wide
       showBack
       onBack={() => navigate('/intake/pin')}
       stickyFooter={
@@ -85,61 +87,73 @@ export function MatchesPage() {
           </div>
         </div>
       ) : (
-        <div className="stack-24">
-          {intake.services.includes('unsure') ? (
-            <WarningBanner>
-              <div className="stack-8">
-                <div>{t('support.unsureBanner')}</div>
-                <div>
-                  <Button
-                    variant="secondary"
-                    size="md"
-                    onClick={() => navigate('/intake/coordinator-help')}
-                  >
-                    {t('matches.askHelp')}
-                  </Button>
-                </div>
-              </div>
-            </WarningBanner>
-          ) : null}
-
-          {matches.map((group) => (
-            <section key={group.service} className="stack-12">
-              <h2 className="text-h2 row-8">
-                <ServiceIcon service={group.service} size={22} />
-                <span>{t(`help.${group.service}`)}</span>
-              </h2>
-
-              {group.organizations.length === 0 ? (
-                <WarningBanner>
-                  <div className="stack-8">
-                    <div>{t('matches.noMatchService')}</div>
-                    <div>
-                      <Button
-                        variant="secondary"
-                        size="md"
-                        onClick={() => navigate('/intake/coordinator-help')}
-                      >
-                        {t('matches.askHelp')}
-                      </Button>
-                    </div>
+        <div className="split-main-aside">
+          <div className="stack-24">
+            {intake.services.includes('unsure') ? (
+              <WarningBanner>
+                <div className="stack-8">
+                  <div>{t('support.unsureBanner')}</div>
+                  <div>
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      onClick={() => navigate('/intake/coordinator-help')}
+                    >
+                      {t('matches.askHelp')}
+                    </Button>
                   </div>
-                </WarningBanner>
-              ) : (
-                <div className="stack-12">
-                  {group.organizations.map((org) => (
-                    <OrgCard
-                      key={`${group.service}-${org.id}`}
-                      organization={org}
-                      service={group.service}
-                      selected={isSelected(org.id, group.service)}
-                      onToggle={() => toggleSelection(org, group.service)}
-                    />
-                  ))}
                 </div>
-              )}
-            </section>
-          ))}
+              </WarningBanner>
+            ) : null}
+
+            {matches.map((group) => (
+              <section key={group.service} className="stack-12">
+                <h2 className="text-h2 row-8">
+                  <ServiceIcon service={group.service} size={22} />
+                  <span>{t(`help.${group.service}`)}</span>
+                </h2>
+
+                {group.organizations.length === 0 ? (
+                  <WarningBanner>
+                    <div className="stack-8">
+                      <div>{t('matches.noMatchService')}</div>
+                      <div>
+                        <Button
+                          variant="secondary"
+                          size="md"
+                          onClick={() => navigate('/intake/coordinator-help')}
+                        >
+                          {t('matches.askHelp')}
+                        </Button>
+                      </div>
+                    </div>
+                  </WarningBanner>
+                ) : (
+                  <div className="stack-12">
+                    {group.organizations.map((org) => (
+                      <OrgCard
+                        key={`${group.service}-${org.id}`}
+                        organization={org}
+                        service={group.service}
+                        selected={isSelected(org.id, group.service)}
+                        onToggle={() => toggleSelection(org, group.service)}
+                      />
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
+
+            <InfoBanner>{t('consent.lead')}</InfoBanner>
+          </div>
+
+          <aside className="consent-aside-card">
+            <span className="consent-shield-badge">
+              <ShieldCheck size={30} aria-hidden="true" />
+            </span>
+            <h2 className="text-h3">{t('consent.title')}</h2>
+            <p className="text-caption">{t('consent.lead')}</p>
+          </aside>
         </div>
       )}
     </SurvivorLayout>

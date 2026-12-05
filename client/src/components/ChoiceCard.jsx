@@ -6,6 +6,7 @@ export function ChoiceCard({
   description = '',
   selected = false,
   selectionType = 'multi',
+  layout = 'row',
   onToggle,
 }) {
   return (
@@ -13,7 +14,7 @@ export function ChoiceCard({
       type="button"
       role={selectionType === 'single' ? 'radio' : 'checkbox'}
       aria-checked={selected}
-      className={`choice-card ${selected ? 'selected' : ''}`}
+      className={`choice-card ${layout === 'tile' ? 'tile' : ''} ${selected ? 'selected' : ''}`}
       onClick={onToggle}
     >
       {icon ? <span className="choice-card-icon">{icon}</span> : null}
@@ -22,7 +23,7 @@ export function ChoiceCard({
         {description ? <span className="text-caption">{description}</span> : null}
       </span>
       <span className={`choice-card-check ${selectionType === 'single' ? 'radio' : ''}`} aria-hidden="true">
-        {selected ? <Check size={16} strokeWidth={3} /> : null}
+        {selected ? <Check size={14} strokeWidth={3} /> : null}
       </span>
     </button>
   );

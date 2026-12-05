@@ -63,13 +63,13 @@ export function SupportPage() {
         <InfoBanner>{t('support.unsureBanner')}</InfoBanner>
       ) : null}
 
-      <div className="stack-12" role="group" aria-label={t('support.title')}>
+      <div className="support-grid" role="group" aria-label={t('support.title')}>
         {SUPPORT_OPTIONS.map((service) => (
           <ChoiceCard
             key={service}
+            layout="tile"
             icon={<ServiceIcon service={service} size={24} />}
             title={t(`help.${service}`)}
-            description={t(`help.${service}Desc`)}
             selected={intake.services.includes(service)}
             onToggle={() => toggleService(service)}
           />
