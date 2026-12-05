@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { FileCheck2, FilePlus2, Home, LayoutGrid, Phone, Shield } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { FileCheck2, FilePlus2, LayoutGrid, Phone, Shield } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppBar } from './AppBar';
 
@@ -16,7 +16,6 @@ export function SurvivorLayout({
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { to: '/', label: t('nav.home'), Icon: Home, match: (p) => p === '/' },
     { to: '/hub', label: t('nav.hub'), Icon: LayoutGrid, match: (p) => p === '/hub' },
     {
       to: '/intake/support',
@@ -41,13 +40,19 @@ export function SurvivorLayout({
   return (
     <div className="survivor-shell">
       <aside className={`survivor-sidebar ${menuOpen ? 'mobile-open' : ''}`}>
-        <div className="staff-sidebar-header" style={{ gap: 'var(--space-8)' }}>
+        <Link
+          to="/"
+          className="staff-sidebar-header"
+          style={{ gap: 'var(--space-8)', textDecoration: 'none' }}
+          onClick={() => setMenuOpen(false)}
+        >
           <span
             style={{
               width: 32,
               height: 32,
               borderRadius: 'var(--radius-8)',
               backgroundColor: 'rgba(255, 255, 255, 0.16)',
+              color: 'var(--color-on-primary)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -60,7 +65,7 @@ export function SurvivorLayout({
           <span className="text-h3 staff-sidebar-brand" style={{ fontSize: 16 }}>
             {t('app.title')}
           </span>
-        </div>
+        </Link>
 
         <nav className="stack-8" style={{ padding: 'var(--space-12)', flex: 1 }}>
           {navItems.map(({ to, label, Icon, match }) => {

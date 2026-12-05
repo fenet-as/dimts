@@ -1,5 +1,5 @@
 import { ChevronLeft, Menu, Shield, X } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from './LanguageToggle';
 import { ThemeToggle } from './ThemeToggle';
@@ -46,13 +46,14 @@ export function AppBar({
             >
               <ChevronLeft size={22} strokeWidth={2} aria-hidden="true" />
             </button>
-          ) : (
+          ) : null}
+
+          <Link to="/" className="row-8" style={{ textDecoration: 'none', minWidth: 0 }}>
             <span className="app-bar-brand-mark app-bar-desktop-hide" aria-hidden="true">
               <Shield size={18} strokeWidth={2.2} />
             </span>
-          )}
-
-          <span className="app-bar-title">{t('app.title')}</span>
+            <span className="app-bar-title">{t('app.title')}</span>
+          </Link>
         </div>
 
         <div className="app-bar-right">
