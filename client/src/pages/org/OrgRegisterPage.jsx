@@ -16,6 +16,7 @@ export function OrgRegisterPage() {
   const [description, setDescription] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [contactEmail, setContactEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [addressHint, setAddressHint] = useState('');
   const [selectedServices, setSelectedServices] = useState([]);
   const [selectedAreas, setSelectedAreas] = useState([]);
@@ -35,8 +36,20 @@ export function OrgRegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || selectedServices.length === 0 || selectedAreas.length === 0) {
-      setError(t('error.generic'));
+    if (!name.trim()) {
+      setError('Please enter your organization name.');
+      return;
+    }
+    if (!contactEmail.trim() || password.length < 4) {
+      setError('Please enter a staff email and password (at least 4 characters).');
+      return;
+    }
+    if (selectedServices.length === 0) {
+      setError('Please select at least one service offered.');
+      return;
+    }
+    if (selectedAreas.length === 0) {
+      setError('Please select at least one area served.');
       return;
     }
     setLoading(true);
@@ -47,13 +60,14 @@ export function OrgRegisterPage() {
         description,
         contactPhone,
         contactEmail,
+        password,
         addressHint,
         services: selectedServices,
         areaIds: selectedAreas,
       });
       setSubmitted(true);
-    } catch {
-      setError(t('error.generic'));
+    } catch (err) {
+      setError(err?.message || t('error.generic'));
     } finally {
       setLoading(false);
     }
@@ -132,6 +146,19 @@ export function OrgRegisterPage() {
                   required
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="field-group">
+                <label htmlFor="org-password" className="field-label">Staff account password</label>
+                <input
+                  id="org-password"
+                  type="password"
+                  minLength={4}
+                  className="field-input"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
 

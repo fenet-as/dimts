@@ -13,9 +13,11 @@ async function staffLogin(req, res, next) {
 
   try {
     const userRes = await pool.query(
-      `SELECT id, full_name, email, password_hash, role, organization_id, is_active
-       FROM staff_users
-       WHERE LOWER(email) = $1`,
+      `SELECT u.id, u.full_name, u.email, u.password_hash, u.role, u.organization_id, u.is_active,
+              o.verification_status AS org_verification_status
+       FROM staff_users u
+       LEFT JOIN organizations o ON o.id = u.organization_id
+       WHERE LOWER(u.email) = $1`,
       [cleanEmail]
     );
 
@@ -28,6 +30,15 @@ async function staffLogin(req, res, next) {
     const ok = await bcrypt.compare(String(password), user.password_hash);
     if (!ok) {
       return res.status(401).json({ error: { code: "UNAUTHORIZED", message: "Invalid email or password" } });
+    }
+
+    if (user.role === "org_staff" && user.org_verification_status !== "verified") {
+      return res.status(403).json({
+        error: {
+          code: "ORG_PENDING",
+          message: "Your organization is awaiting administrator verification.",
+        },
+      });
     }
 
     const token = signStaffToken(user);

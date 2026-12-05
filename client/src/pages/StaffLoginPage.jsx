@@ -31,8 +31,8 @@ export function StaffLoginPage() {
       const user = await apiClient.staffLogin({ email, password });
       setStaffUser(user);
       routeByRole(user.role);
-    } catch {
-      setError(t('error.generic'));
+    } catch (err) {
+      setError(err?.message || t('error.generic'));
     } finally {
       setLoading(false);
     }

@@ -248,7 +248,7 @@ test("2. Coordinator fallback proposal + survivor consent + PIN lockout + Admin 
   // Clean up test report
   await req("/reports/me", { method: "DELETE", headers: sHeaders });
 
-  // Register new org -> unverified -> Admin approves -> appears in matching
+  // Register new org -> unverified (login blocked) -> Admin approves -> login succeeds
   const regRes = await req("/organizations/register", {
     method: "POST",
     body: {
@@ -256,12 +256,19 @@ test("2. Coordinator fallback proposal + survivor consent + PIN lockout + Admin 
       description: "Test",
       contactPhone: "+251 11 999 0000",
       contactEmail: "testakaky@example.org",
+      password: "orgpass123",
       services: ["medical"],
       areaIds: [akaky.id],
     },
   });
   assert.equal(regRes.status, 201);
   assert.equal(regRes.data.status, "pending");
+
+  const pendingLogin = await req("/staff/login", {
+    method: "POST",
+    body: { email: "testakaky@example.org", password: "orgpass123" },
+  });
+  assert.equal(pendingLogin.status, 403);
 
   const adminLogin = await req("/staff/login", {
     method: "POST",
@@ -276,6 +283,13 @@ test("2. Coordinator fallback proposal + survivor consent + PIN lockout + Admin 
   });
   assert.equal(verifyRes.status, 200);
   assert.equal(verifyRes.data.verified, true);
+
+  const approvedLogin = await req("/staff/login", {
+    method: "POST",
+    body: { email: "testakaky@example.org", password: "orgpass123" },
+  });
+  assert.equal(approvedLogin.status, 200);
+  assert.equal(approvedLogin.data.role, "org_staff");
 
   const auditRes = await req("/admin/audit-logs", { headers: { Cookie: adminCookie } });
   assert.equal(auditRes.status, 200);

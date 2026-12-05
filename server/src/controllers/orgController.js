@@ -1,3 +1,4 @@
+const bcrypt = require("bcrypt");
 const pool = require("../config/db");
 const { getConsentedReferralDetail } = require("../services/consent");
 const { writeAuditLog } = require("../services/audit");
@@ -8,19 +9,45 @@ async function registerOrganization(req, res, next) {
     description = "",
     contactPhone,
     contactEmail,
+    password,
     addressHint = "",
     hours = "Mon–Fri, 09:00–17:00",
     services = [],
     areaIds = [],
   } = req.body || {};
 
-  if (!name || !Array.isArray(services) || services.length === 0 || !Array.isArray(areaIds) || areaIds.length === 0) {
-    return res.status(400).json({ error: { code: "BAD_REQUEST", message: "Organization details, services, and areas are required" } });
+  if (!name || !String(name).trim()) {
+    return res.status(400).json({ error: { code: "BAD_REQUEST", message: "Organization name is required." } });
+  }
+  if (!contactEmail || !String(contactEmail).trim()) {
+    return res.status(400).json({ error: { code: "BAD_REQUEST", message: "Staff contact email is required." } });
+  }
+  if (!password || String(password).length < 4) {
+    return res.status(400).json({ error: { code: "BAD_REQUEST", message: "Staff password (at least 4 characters) is required." } });
+  }
+  if (!Array.isArray(services) || services.length === 0) {
+    return res.status(400).json({ error: { code: "BAD_REQUEST", message: "Please select at least one service." } });
+  }
+  if (!Array.isArray(areaIds) || areaIds.length === 0) {
+    return res.status(400).json({ error: { code: "BAD_REQUEST", message: "Please select at least one area served." } });
   }
 
+  const cleanEmail = String(contactEmail).trim().toLowerCase();
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
+
+    const existingStaff = await client.query(
+      `SELECT id FROM staff_users WHERE LOWER(email) = $1`,
+      [cleanEmail]
+    );
+    if (existingStaff.rows.length > 0) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({
+        error: { code: "EMAIL_EXISTS", message: "A staff account with this email already exists." },
+      });
+    }
+
     const orgRes = await client.query(
       `INSERT INTO organizations (
          name, name_am, description, description_am,
@@ -29,7 +56,7 @@ async function registerOrganization(req, res, next) {
        )
        VALUES ($1, $1, $2, $2, $3, $4, $5, $6, 'pending', TRUE)
        RETURNING id`,
-      [name, description, contactPhone || null, contactEmail || null, addressHint, hours]
+      [String(name).trim(), description, contactPhone || null, cleanEmail, addressHint, hours]
     );
 
     const orgId = orgRes.rows[0].id;
@@ -45,6 +72,13 @@ async function registerOrganization(req, res, next) {
         [orgId, aid]
       );
     }
+
+    const passwordHash = await bcrypt.hash(String(password), 10);
+    await client.query(
+      `INSERT INTO staff_users (full_name, email, password_hash, role, organization_id)
+       VALUES ($1, $2, $3, 'org_staff', $4)`,
+      [`${String(name).trim()} Staff`, cleanEmail, passwordHash, orgId]
+    );
 
     await client.query("COMMIT");
     return res.status(201).json({ status: "pending", id: orgId });
