@@ -1,7 +1,4 @@
-import { mockClient } from './mockClient';
-
 const API_BASE = import.meta.env.VITE_API_BASE || '/api';
-const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
 // Survivor token is held in memory only (never localStorage/sessionStorage per NFR-SEC-04)
 let survivorToken = null;
@@ -176,4 +173,4 @@ const httpClient = {
   },
 };
 
-export const apiClient = USE_MOCK ? mockClient : httpClient;
+export const apiClient = httpClient;

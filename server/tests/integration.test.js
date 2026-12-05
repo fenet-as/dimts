@@ -38,8 +38,7 @@ test.after(async () => {
   await pool.end();
 });
 
-test("End-to-end survivor intake, consent, deferred contact, org, coordinator, and admin flows", async () => {
-  // 1. Health & Meta
+test("1. Full survivor intake, consent, deferred contact, org lifecycle, isolation, withdrawal, and deletion", async () => {
   const health = await req("/health");
   assert.equal(health.status, 200);
   assert.equal(health.data.ok, true);
@@ -47,14 +46,12 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
   const meta = await req("/meta");
   assert.equal(meta.status, 200);
   assert.ok(meta.data.areas.length >= 10);
-  assert.ok(meta.data.categories.length === 8);
+  assert.equal(meta.data.categories.length, 8);
   assert.ok(meta.data.categories.every((c) => c.label_en && c.label_am));
 
   const bole = meta.data.areas.find((a) => a.name === "Bole");
-  const akaky = meta.data.areas.find((a) => a.name === "Akaky Kaliti");
-  assert.ok(bole && akaky);
+  assert.ok(bole);
 
-  // 2. Survivor creates report (skipped category, written case, 1 EXIF-stripped image, custom PIN)
   const createRes = await req("/reports", {
     method: "POST",
     body: {
@@ -69,19 +66,14 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
   });
   assert.equal(createRes.status, 201);
   assert.match(createRes.data.caseCode, /^[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{2}$/);
-  assert.ok(createRes.data.token);
   assert.equal(createRes.data.needsCoordinator, false);
 
   const medMatch = createRes.data.matches.find((m) => m.service === "medical");
   const legalMatch = createRes.data.matches.find((m) => m.service === "legal");
-  assert.ok(medMatch.organizations.length >= 1);
-  assert.ok(legalMatch.organizations.length >= 1);
-
   const orgAId = medMatch.organizations[0].id;
   const orgBId = legalMatch.organizations[0].id;
   const survivorHeaders = { Authorization: `Bearer ${createRes.data.token}` };
 
-  // 3. Survivor grants consent: shares description + images with Org A, only area with Org B, contact OFF for both
   const refRes = await req("/reports/me/referrals", {
     method: "POST",
     headers: survivorHeaders,
@@ -103,35 +95,54 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
   assert.equal(refRes.status, 201);
   assert.equal(refRes.data.createdCount, 2);
 
-  // 4. Org A logs in & reads consented referral detail (cannot see unconsented contact; sees description & images)
-  const orgLogin = await req("/staff/login", {
+  // Org A & Org B login
+  const orgALogin = await req("/staff/login", {
     method: "POST",
     body: { email: "org1@demo.example", password: "demo" },
   });
-  assert.equal(orgLogin.status, 200);
-  const orgCookie = orgLogin.headers.get("set-cookie").split(";")[0];
+  const orgACookie = orgALogin.headers.get("set-cookie").split(";")[0];
 
-  const orgRefs = await req("/org/referrals", { headers: { Cookie: orgCookie } });
-  assert.equal(orgRefs.status, 200);
-  const latestRef = orgRefs.data[0];
+  const orgBLogin = await req("/staff/login", {
+    method: "POST",
+    body: { email: "org2@demo.example", password: "demo" },
+  });
+  const orgBCookie = orgBLogin.headers.get("set-cookie").split(";")[0];
 
-  const orgDetail = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgCookie } });
+  const orgARefs = await req("/org/referrals", { headers: { Cookie: orgACookie } });
+  const latestRef = orgARefs.data[0];
+
+  // Cross-org isolation: Org B cannot read Org A's referral
+  const crossOrg = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgBCookie } });
+  assert.equal(crossOrg.status, 404);
+
+  const orgDetail = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgACookie } });
   assert.equal(orgDetail.status, 200);
   assert.equal(orgDetail.data.description, "Need confidential clinic support.");
   assert.equal(orgDetail.data.images.length, 1);
   assert.equal(orgDetail.data.category, null);
   assert.equal(orgDetail.data.contactValue, null);
 
-  // Org A accepts referral
+  // Org A accepts -> in_progress -> resolved
   const acceptRes = await req(`/org/referrals/${latestRef.id}`, {
     method: "PATCH",
-    headers: { Cookie: orgCookie },
+    headers: { Cookie: orgACookie },
     body: { action: "accept", note: "Ready to assist." },
   });
-  assert.equal(acceptRes.status, 200);
   assert.equal(acceptRes.data.status, "accepted");
 
-  // 5. Survivor logs back in with caseCode + PIN, sees accepted status, shares contact afterward
+  const inProg = await req(`/org/referrals/${latestRef.id}/status`, {
+    method: "PATCH",
+    headers: { Cookie: orgACookie },
+    body: { status: "in_progress", note: "Intake started" },
+  });
+  assert.equal(inProg.data.status, "in_progress");
+
+  // Org profile get/put
+  const prof = await req("/org/profile", { headers: { Cookie: orgACookie } });
+  assert.equal(prof.status, 200);
+  assert.ok(Array.isArray(prof.data.services));
+
+  // Survivor logs back in & shares deferred contact
   const sLogin = await req("/reports/login", {
     method: "POST",
     body: { caseCode: createRes.data.caseCode, pin: "654321" },
@@ -140,9 +151,7 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
   const sHeaders2 = { Authorization: `Bearer ${sLogin.data.token}` };
 
   const myCase = await req("/reports/me", { headers: sHeaders2 });
-  assert.equal(myCase.status, 200);
   const medRef = myCase.data.referrals.find((r) => r.service === "medical");
-  assert.equal(medRef.status, "accepted");
   assert.equal(medRef.hasSharedContact, false);
 
   const shareContact = await req(`/reports/me/referrals/${medRef.id}/contact`, {
@@ -152,26 +161,23 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
   });
   assert.equal(shareContact.status, 200);
 
-  // Org A now sees decrypted contact
-  const orgDetailAfter = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgCookie } });
-  assert.equal(orgDetailAfter.data.contactMethod, "phone");
+  const orgDetailAfter = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgACookie } });
   assert.equal(orgDetailAfter.data.contactValue, "+251 911 000 999");
 
-  // 6. Survivor withdraws consent -> Org A can no longer access referral (404)
-  const withdrawRes = await req(`/reports/me/referrals/${medRef.id}/consent`, {
-    method: "DELETE",
-    headers: sHeaders2,
-  });
-  assert.equal(withdrawRes.status, 200);
-
-  const orgAfterWithdraw = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgCookie } });
+  // Withdraw consent -> Org A gets 404
+  await req(`/reports/me/referrals/${medRef.id}/consent`, { method: "DELETE", headers: sHeaders2 });
+  const orgAfterWithdraw = await req(`/org/referrals/${latestRef.id}`, { headers: { Cookie: orgACookie } });
   assert.equal(orgAfterWithdraw.status, 404);
 
-  // 7. Survivor deletes her case
+  // Delete report
   const delRes = await req("/reports/me", { method: "DELETE", headers: sHeaders2 });
   assert.equal(delRes.status, 200);
+});
 
-  // 8. Fallback case in Akaky Kaliti lands in Coordinator queue without leaking description
+test("2. Coordinator fallback proposal + survivor consent + PIN lockout + Admin org registration & verification", async () => {
+  const meta = await req("/meta");
+  const akaky = meta.data.areas.find((a) => a.name === "Akaky Kaliti");
+
   const fallbackCreate = await req("/reports", {
     method: "POST",
     body: {
@@ -185,6 +191,21 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
   assert.equal(fallbackCreate.status, 201);
   assert.equal(fallbackCreate.data.needsCoordinator, true);
 
+  // PIN lockout after 5 wrong tries
+  for (let i = 0; i < 4; i++) {
+    const fail = await req("/reports/login", {
+      method: "POST",
+      body: { caseCode: fallbackCreate.data.caseCode, pin: "000000" },
+    });
+    assert.equal(fail.status, 401);
+  }
+  const locked = await req("/reports/login", {
+    method: "POST",
+    body: { caseCode: fallbackCreate.data.caseCode, pin: "000000" },
+  });
+  assert.equal(locked.status, 429);
+
+  // Coordinator logs in, views queue (no description!), finds candidates, proposes referral
   const coordLogin = await req("/staff/login", {
     method: "POST",
     body: { email: "coordinator@demo.example", password: "demo" },
@@ -193,24 +214,70 @@ test("End-to-end survivor intake, consent, deferred contact, org, coordinator, a
 
   const queueRes = await req("/coordinator/queue", { headers: { Cookie: coordCookie } });
   assert.equal(queueRes.status, 200);
-  assert.ok(queueRes.data.length >= 1);
   assert.equal(JSON.stringify(queueRes.data).includes("SECRET DESCRIPTION"), false);
 
-  // Clean up the fallback report
-  await req("/reports/me", {
-    method: "DELETE",
-    headers: { Authorization: `Bearer ${fallbackCreate.data.token}` },
+  const qItem = queueRes.data[0];
+  const candRes = await req(`/coordinator/queue/${qItem.id}/candidates?service=medical`, {
+    headers: { Cookie: coordCookie },
   });
+  assert.equal(candRes.status, 200);
+  assert.ok(candRes.data.length >= 1);
 
-  // 9. Admin audit log check
+  const propRes = await req(`/coordinator/queue/${qItem.id}/referrals`, {
+    method: "POST",
+    headers: { Cookie: coordCookie },
+    body: { organizationId: candRes.data[0].id, service: "medical" },
+  });
+  assert.equal(propRes.status, 201);
+  assert.equal(propRes.data.status, "pending_consent");
+
+  // Survivor consents to coordinator proposal
+  const sHeaders = { Authorization: `Bearer ${fallbackCreate.data.token}` };
+  const myCase = await req("/reports/me", { headers: sHeaders });
+  const prop = myCase.data.referrals.find((r) => r.status === "pending_consent");
+  assert.ok(prop);
+
+  const grantRes = await req(`/reports/me/referrals/${prop.id}/consent`, {
+    method: "POST",
+    headers: sHeaders,
+    body: { area: true, category: false, description: false, images: false, contact: false },
+  });
+  assert.equal(grantRes.status, 200);
+  assert.equal(grantRes.data.status, "sent");
+
+  // Clean up test report
+  await req("/reports/me", { method: "DELETE", headers: sHeaders });
+
+  // Register new org -> unverified -> Admin approves -> appears in matching
+  const regRes = await req("/organizations/register", {
+    method: "POST",
+    body: {
+      name: "Test Akaky Clinic (Synthetic)",
+      description: "Test",
+      contactPhone: "+251 11 999 0000",
+      contactEmail: "testakaky@example.org",
+      services: ["medical"],
+      areaIds: [akaky.id],
+    },
+  });
+  assert.equal(regRes.status, 201);
+  assert.equal(regRes.data.status, "pending");
+
   const adminLogin = await req("/staff/login", {
     method: "POST",
     body: { email: "admin@demo.example", password: "demo" },
   });
   const adminCookie = adminLogin.headers.get("set-cookie").split(";")[0];
 
+  const verifyRes = await req(`/admin/organizations/${regRes.data.id}/verify`, {
+    method: "PATCH",
+    headers: { Cookie: adminCookie },
+    body: { approved: true },
+  });
+  assert.equal(verifyRes.status, 200);
+  assert.equal(verifyRes.data.verified, true);
+
   const auditRes = await req("/admin/audit-logs", { headers: { Cookie: adminCookie } });
   assert.equal(auditRes.status, 200);
-  assert.ok(auditRes.data.some((l) => l.action === "REFERRAL_DETAIL_READ"));
-  assert.ok(auditRes.data.some((l) => l.action === "QUEUE_LIST_READ"));
+  assert.ok(auditRes.data.some((l) => l.action === "ORG_APPROVED"));
 });

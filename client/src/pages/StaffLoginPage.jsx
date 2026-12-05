@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';
-import { ErrorBanner, InfoBanner } from '../components/Banners';
+import { ErrorBanner } from '../components/Banners';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { ThemeToggle } from '../components/ThemeToggle';
-import { DEMO_STAFF_USERS } from '../data/mockData';
 import { apiClient } from '../api/client';
 import { useAppState } from '../state/AppStateContext';
 
@@ -39,12 +38,6 @@ export function StaffLoginPage() {
     }
   };
 
-  const quickFill = (u) => {
-    setEmail(u.email);
-    setPassword(u.password);
-    setError('');
-  };
-
   return (
     <div
       style={{
@@ -70,7 +63,7 @@ export function StaffLoginPage() {
 
         <div className="panel-card stack-16">
           <div className="stack-8">
-            <span className="text-label" style={{ color: 'var(--color-primary-700)' }}>
+            <span className="text-label" style={{ color: 'var(--color-link)' }}>
               {t('app.title')}
             </span>
             <h1 className="text-h1">{t('staff.loginTitle')}</h1>
@@ -118,24 +111,6 @@ export function StaffLoginPage() {
             </Link>
           </div>
         </div>
-
-        <InfoBanner>
-          <div className="stack-8">
-            <div style={{ fontWeight: 600 }}>{t('staff.demoAccounts')}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {DEMO_STAFF_USERS.map((u) => (
-                <button
-                  key={u.id}
-                  type="button"
-                  className="filter-chip"
-                  onClick={() => quickFill(u)}
-                >
-                  {u.role} ({u.email})
-                </button>
-              ))}
-            </div>
-          </div>
-        </InfoBanner>
       </div>
     </div>
   );

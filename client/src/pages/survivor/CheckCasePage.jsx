@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { PinInput } from '../../components/PinInput';
-import { ErrorBanner, InfoBanner } from '../../components/Banners';
+import { ErrorBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
 import { apiClient } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
@@ -97,10 +97,6 @@ export function CheckCasePage() {
           }}
         />
       </form>
-
-      <InfoBanner>
-        Demo synthetic case: <code>K7M2-X9QD-4T</code> / PIN <code>482916</code>
-      </InfoBanner>
     </SurvivorLayout>
   );
 }
