@@ -23,13 +23,15 @@ export function PinPage() {
   const [errorMsg, setErrorMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const handleGenerate = () => {
-    const generated = generateRandomPin();
-    setPin(generated);
-    setConfirmPin(generated);
+  const applyPinValue = (val) => {
+    setPin(val);
+    setConfirmPin(val);
     setRevealed(true);
     setErrorMsg('');
   };
+
+  const handleGenerate = () => applyPinValue(generateRandomPin());
+  const handleFillDemoPin = () => applyPinValue('123456');
 
   const handleSubmit = async () => {
     setErrorMsg('');
@@ -120,9 +122,12 @@ export function PinPage() {
           }}
         />
 
-        <div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <Button variant="tertiary" size="md" onClick={handleGenerate}>
             {t('pin.generate')}
+          </Button>
+          <Button variant="secondary" size="md" onClick={handleFillDemoPin}>
+            {t('demo.fillDemoPin')}
           </Button>
         </div>
       </div>

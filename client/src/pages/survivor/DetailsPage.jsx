@@ -79,6 +79,16 @@ export function DetailsPage() {
     navigate('/intake/review');
   };
 
+  const handleFillDemo = () => {
+    const phys = categories.find((c) => c.code === 'physical') || categories[0];
+    updateIntake({
+      description: 'Looking for a quiet morning medical consultation and confidential legal guidance.',
+      contactMethod: 'phone',
+      contactValue: '+251 911 000 123',
+      categoryId: phys ? phys.id : intake.categoryId,
+    });
+  };
+
   return (
     <SurvivorLayout
       showBack
@@ -97,7 +107,12 @@ export function DetailsPage() {
       <ProgressDots current={3} total={5} />
 
       <div className="stack-8">
-        <h1 className="text-h1">{t('details.title')}</h1>
+        <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+          <h1 className="text-h1">{t('details.title')}</h1>
+          <Button type="button" variant="secondary" size="sm" onClick={handleFillDemo}>
+            {t('demo.fillButton')}
+          </Button>
+        </div>
         <p className="text-caption">{t('details.helper')}</p>
       </div>
 

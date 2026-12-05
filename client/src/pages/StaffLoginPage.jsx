@@ -8,6 +8,13 @@ import { ThemeToggle } from '../components/ThemeToggle';
 import { apiClient } from '../api/client';
 import { useAppState } from '../state/AppStateContext';
 
+const DEMO_STAFF_ACCOUNTS = [
+  { key: 'staffClinic', email: 'org1@demo.example', password: 'demo' },
+  { key: 'staffLegal', email: 'org2@demo.example', password: 'demo' },
+  { key: 'staffCoordinator', email: 'coordinator@demo.example', password: 'demo' },
+  { key: 'staffAdmin', email: 'admin@demo.example', password: 'demo' },
+];
+
 export function StaffLoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -16,6 +23,12 @@ export function StaffLoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const fillDemoAccount = (account) => {
+    setEmail(account.email);
+    setPassword(account.password);
+    setError('');
+  };
 
   const routeByRole = (role) => {
     if (role === 'org_staff') navigate('/org/referrals');
@@ -109,6 +122,25 @@ export function StaffLoginPage() {
             <Link to="/org/register" className="text-label">
               {t('staff.registerOrg')}
             </Link>
+          </div>
+        </div>
+
+        <div className="panel-card stack-12">
+          <span className="text-caption" style={{ fontWeight: 600 }}>
+            {t('demo.staffTitle')}
+          </span>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
+            {DEMO_STAFF_ACCOUNTS.map((acc) => (
+              <Button
+                key={acc.key}
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => fillDemoAccount(acc)}
+              >
+                {t(`demo.${acc.key}`)}
+              </Button>
+            ))}
           </div>
         </div>
       </div>

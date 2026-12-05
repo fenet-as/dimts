@@ -319,5 +319,21 @@
       "reject": "Reject",
       "auditTitle": "Security Audit Log"
     }
+  },
+  "demo": {
+    "fillButton": "Fill with demo",
+    "fillMatchedArea": "Fill demo: Bole (matched orgs)",
+    "fillFallbackArea": "Fill demo: Akaky Kaliti (coordinator)",
+    "fillDemoPin": "Fill demo PIN (123456)",
+    "staffTitle": "Demo accounts (password: demo)",
+    "staffClinic": "Fill Clinic 1",
+    "staffLegal": "Fill Legal Aid 2",
+    "staffCoordinator": "Fill Coordinator",
+    "staffAdmin": "Fill Admin",
+    "caseTitle": "Demo cases (for quick testing)",
+    "caseMatched": "Fill Matched Case (K7M2-X9QD-4T)",
+    "caseQueue": "Fill Coordinator Queue (P4N8-W3VR-9H)",
+    "orgRegFilled": "Demo details filled (password: demo). Sign in at Staff Login after Admin approves.",
+    "fillContact": "Fill demo contact"
   }
 }

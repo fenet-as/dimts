@@ -15,6 +15,10 @@ const DEFAULT_SERVICES = [
   { id: 'protection', icon: 'shield' },
 ];
 
+function generateDemoTag() {
+  return String(Math.floor(1000 + Math.random() * 9000));
+}
+
 export function OrgRegisterPage() {
   const { t, i18n } = useTranslation();
   const isAm = i18n.language === 'am';
@@ -30,8 +34,24 @@ export function OrgRegisterPage() {
   const [selectedServices, setSelectedServices] = useState([]);
   const [selectedAreas, setSelectedAreas] = useState([]);
   const [submitted, setSubmitted] = useState(false);
+  const [demoFilled, setDemoFilled] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const handleFillDemo = () => {
+    const tag = generateDemoTag();
+    const bole = subcities.find((a) => a.name === 'Bole') || subcities[0];
+    setName(`Unity Support Center #${tag} (Demo)`);
+    setDescription('Confidential medical first aid, trauma counselling, and safe legal referrals.');
+    setContactPhone('+251 11 555 0142');
+    setContactEmail(`partner.${tag}@demo.example`);
+    setPassword('demo');
+    setAddressHint('Near Bole Medhanialem, Addis Ababa');
+    setSelectedServices(['medical', 'psychological']);
+    setSelectedAreas(bole ? [bole.id] : []);
+    setError('');
+    setDemoFilled(true);
+  };
 
   const loadMeta = () => {
     setMetaError(false);
@@ -128,8 +148,16 @@ export function OrgRegisterPage() {
         </div>
 
         <div className="panel-card stack-16">
-          <h1 className="text-h1">{t('staff.org.regTitle')}</h1>
+          <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+            <h1 className="text-h1">{t('staff.org.regTitle')}</h1>
+            {!submitted ? (
+              <Button type="button" variant="secondary" size="sm" onClick={handleFillDemo}>
+                {t('demo.fillButton')}
+              </Button>
+            ) : null}
+          </div>
           <InfoBanner>{t('staff.org.regNotice')}</InfoBanner>
+          {demoFilled && !submitted ? <InfoBanner>{t('demo.orgRegFilled')}</InfoBanner> : null}
 
           {submitted ? (
             <div className="stack-12">

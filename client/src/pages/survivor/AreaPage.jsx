@@ -41,6 +41,13 @@ export function AreaPage() {
   const regions = areas.filter((a) => a.parent_id === null);
   const subcities = areas.filter((a) => String(a.parent_id) === String(intake.regionId));
 
+  const fillDemoArea = (subcityName) => {
+    const targetSub = areas.find((a) => a.parent_id !== null && a.name === subcityName);
+    if (!targetSub) return;
+    setError(false);
+    updateIntake({ regionId: String(targetSub.parent_id), areaId: String(targetSub.id) });
+  };
+
   const handleRegionChange = (regionId) => {
     setError(false);
     updateIntake({ regionId, areaId: '' });
@@ -125,6 +132,20 @@ export function AreaPage() {
                 </option>
               ))}
             </select>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <Button type="button" variant="secondary" size="sm" onClick={() => fillDemoArea('Bole')}>
+              {t('demo.fillMatchedArea')}
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => fillDemoArea('Akaky Kaliti')}
+            >
+              {t('demo.fillFallbackArea')}
+            </Button>
           </div>
         </div>
       )}

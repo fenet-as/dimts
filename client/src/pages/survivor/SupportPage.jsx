@@ -53,7 +53,20 @@ export function SupportPage() {
       <ProgressDots current={1} total={5} />
 
       <div className="stack-8">
-        <h1 className="text-h1">{t('support.title')}</h1>
+        <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+          <h1 className="text-h1">{t('support.title')}</h1>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setShowError(false);
+              updateIntake({ services: ['medical', 'legal'] });
+            }}
+          >
+            {t('demo.fillButton')}
+          </Button>
+        </div>
         <p className="text-caption">{t('support.helper')}</p>
       </div>
 

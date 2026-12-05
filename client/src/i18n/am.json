@@ -319,5 +319,21 @@
       "reject": "ውድቅ አድርግ",
       "auditTitle": "የደህንነት ኦዲት መዝገብ"
     }
+  },
+  "demo": {
+    "fillButton": "በሙከራ መረጃ ሙላ",
+    "fillMatchedArea": "በሙከራ ሙላ፡ ቦሌ (ድርጅቶች ያሉት)",
+    "fillFallbackArea": "በሙከራ ሙላ፡ አቃቂ ቃሊቲ (አስተባባሪ)",
+    "fillDemoPin": "የሙከራ PIN ሙላ (123456)",
+    "staffTitle": "የሙከራ መለያዎች (የይለፍ ቃል፡ demo)",
+    "staffClinic": "ክሊኒክ 1 ሙላ",
+    "staffLegal": "የህግ ድጋፍ 2 ሙላ",
+    "staffCoordinator": "አስተባባሪ ሙላ",
+    "staffAdmin": "አስተዳዳሪ ሙላ",
+    "caseTitle": "የሙከራ ጉዳዮች (ለፈጣን ሙከራ)",
+    "caseMatched": "የተገናኘ ጉዳይ ሙላ (K7M2-X9QD-4T)",
+    "caseQueue": "የአስተባባሪ ወረፋ ጉዳይ ሙላ (P4N8-W3VR-9H)",
+    "orgRegFilled": "የሙከራ መረጃ ተሞልቷል (የይለፍ ቃል፡ demo)። አስተዳዳሪው ካጸደቀ በኋላ በዚህ ኢሜይል ይግቡ።",
+    "fillContact": "የሙከራ ስልክ ሙላ"
   }
 }

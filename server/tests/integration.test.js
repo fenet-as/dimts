@@ -154,8 +154,8 @@ test("1. Full survivor intake, consent, deferred contact, org lifecycle, isolati
 
   const medMatch = createRes.data.matches.find((m) => m.service === "medical");
   const legalMatch = createRes.data.matches.find((m) => m.service === "legal");
-  const orgAId = medMatch.organizations[0].id;
-  const orgBId = legalMatch.organizations[0].id;
+  const orgAId = medMatch.organizations.find((o) => o.name === "IT Clinic Bole").id;
+  const orgBId = legalMatch.organizations.find((o) => o.name === "IT Legal Aid Bole").id;
   const survivorHeaders = { Authorization: `Bearer ${createRes.data.token}` };
 
   const refRes = await req("/reports/me/referrals", {

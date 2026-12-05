@@ -380,9 +380,23 @@ export function CaseStatusPage() {
                             </div>
 
                             <div className="field-group">
-                              <label htmlFor={`deferred-value-${ref.id}`} className="field-label">
-                                {t('consent.contactValue')}
-                              </label>
+                              <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+                                <label htmlFor={`deferred-value-${ref.id}`} className="field-label">
+                                  {t('consent.contactValue')}
+                                </label>
+                                <Button
+                                  type="button"
+                                  variant="tertiary"
+                                  size="sm"
+                                  onClick={() => {
+                                    setContactMethod('phone');
+                                    setContactValue('+251 911 000 123');
+                                    setContactError('');
+                                  }}
+                                >
+                                  {t('demo.fillContact')}
+                                </Button>
+                              </div>
                               <input
                                 id={`deferred-value-${ref.id}`}
                                 type="text"

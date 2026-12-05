@@ -8,6 +8,11 @@ import { Button } from '../../components/Button';
 import { apiClient } from '../../api/client';
 import { useAppState } from '../../state/AppStateContext';
 
+const DEMO_CASES = [
+  { key: 'caseMatched', caseCode: 'K7M2-X9QD-4T', pin: '482916' },
+  { key: 'caseQueue', caseCode: 'P4N8-W3VR-9H', pin: '112233' },
+];
+
 export function CheckCasePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -17,6 +22,13 @@ export function CheckCasePage() {
   const [revealed, setRevealed] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const fillDemoCase = (demoCase) => {
+    setCaseCode(demoCase.caseCode);
+    setPin(demoCase.pin);
+    setRevealed(true);
+    setErrorMsg('');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,6 +109,34 @@ export function CheckCasePage() {
           }}
         />
       </form>
+
+      <div
+        className="stack-8"
+        style={{
+          padding: 'var(--space-12)',
+          borderRadius: 'var(--radius-12)',
+          border: '1px solid var(--color-neutral-200)',
+          backgroundColor: 'var(--color-neutral-50)',
+        }}
+      >
+        <span className="text-caption" style={{ fontWeight: 600 }}>
+          {t('demo.caseTitle')}
+        </span>
+        <div className="stack-8">
+          {DEMO_CASES.map((demoCase) => (
+            <Button
+              key={demoCase.key}
+              type="button"
+              variant="secondary"
+              size="sm"
+              fullWidth
+              onClick={() => fillDemoCase(demoCase)}
+            >
+              {t(`demo.${demoCase.key}`)}
+            </Button>
+          ))}
+        </div>
+      </div>
     </SurvivorLayout>
   );
 }
