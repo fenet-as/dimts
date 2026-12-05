@@ -143,7 +143,7 @@ export function CaseStatusPage() {
   const activeReferrals = (report?.referrals || []).filter((r) => r.status !== 'pending_consent');
 
   return (
-    <SurvivorLayout showBack onBack={() => navigate('/')}>
+    <SurvivorLayout showBack onBack={() => navigate('/hub')}>
       <div className="row-between">
         <h1 className="text-h1">{t('caseStatus.title')}</h1>
         {report ? (

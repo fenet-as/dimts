@@ -1,0 +1,149 @@
+import { ArrowRight, Globe, Lock, Shield, SlidersHorizontal } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Button } from '../../components/Button';
+import { LanguageToggle } from '../../components/LanguageToggle';
+
+export function WelcomePage() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  return (
+    <div className="welcome-shell">
+      <header className="welcome-header">
+        <div className="welcome-header-inner">
+          <Link to="/" className="row-8" style={{ textDecoration: 'none' }}>
+            <span className="app-bar-brand-mark" aria-hidden="true">
+              <Shield size={18} strokeWidth={2.2} />
+            </span>
+            <span className="app-bar-title">{t('app.title')}</span>
+          </Link>
+
+          <nav className="welcome-nav-links" aria-label={t('app.title')}>
+            <Link to="/hub" className="welcome-nav-link">
+              {t('nav.hub')}
+            </Link>
+            <Link to="/case/check" className="welcome-nav-link">
+              {t('nav.checkCase')}
+            </Link>
+            <Link to="/emergency" className="welcome-nav-link">
+              {t('nav.emergencyInfo')}
+            </Link>
+            <Link to="/staff/login" className="welcome-nav-link">
+              {t('nav.staffPortal')}
+            </Link>
+          </nav>
+
+          <LanguageToggle />
+        </div>
+      </header>
+
+      <main className="welcome-main">
+        <section className="welcome-hero">
+          <div className="stack-24">
+            <span className="welcome-eyebrow">{t('welcome.eyebrow')}</span>
+
+            <div className="stack-16">
+              <h1 className="welcome-hero-title">{t('welcome.heroTitle')}</h1>
+              <p className="text-body-l" style={{ color: 'var(--color-neutral-700)' }}>
+                {t('welcome.heroBody')}
+              </p>
+            </div>
+
+            <div className="welcome-cta-group">
+              <Button
+                variant="primary"
+                size="lg"
+                icon={<ArrowRight size={18} aria-hidden="true" />}
+                onClick={() => navigate('/hub')}
+              >
+                {t('welcome.enterHub')}
+              </Button>
+              <Button
+                variant="secondary"
+                size="lg"
+                onClick={() => navigate('/case/check')}
+              >
+                {t('landing.checkExisting')}
+              </Button>
+            </div>
+          </div>
+
+          <aside className="welcome-how-card">
+            <div className="welcome-how-header">
+              <span className="text-h3" style={{ color: 'var(--color-primary-700)' }}>
+                {t('welcome.howTitle')}
+              </span>
+              <Shield size={20} style={{ color: 'var(--color-primary-700)' }} aria-hidden="true" />
+            </div>
+
+            <div className="welcome-how-list">
+              <div className="welcome-step-row">
+                <span className="welcome-step-num" aria-hidden="true">01</span>
+                <div className="stack-8" style={{ gap: 2 }}>
+                  <span className="text-h3" style={{ fontSize: 16 }}>{t('welcome.step1Title')}</span>
+                  <span className="text-caption">{t('welcome.step1Desc')}</span>
+                </div>
+              </div>
+
+              <div className="welcome-step-row">
+                <span className="welcome-step-num" aria-hidden="true">02</span>
+                <div className="stack-8" style={{ gap: 2 }}>
+                  <span className="text-h3" style={{ fontSize: 16 }}>{t('welcome.step2Title')}</span>
+                  <span className="text-caption">{t('welcome.step2Desc')}</span>
+                </div>
+              </div>
+
+              <div className="welcome-step-row">
+                <span className="welcome-step-num" aria-hidden="true">03</span>
+                <div className="stack-8" style={{ gap: 2 }}>
+                  <span className="text-h3" style={{ fontSize: 16 }}>{t('welcome.step3Title')}</span>
+                  <span className="text-caption">{t('welcome.step3Desc')}</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section className="welcome-pillars" aria-label={t('welcome.eyebrow')}>
+          <div className="welcome-pillar-card">
+            <span className="choice-card-icon">
+              <Lock size={20} aria-hidden="true" />
+            </span>
+            <p className="text-body" style={{ fontWeight: 600 }}>
+              {t('landing.reassurePrivate')}
+            </p>
+          </div>
+
+          <div className="welcome-pillar-card">
+            <span className="choice-card-icon">
+              <SlidersHorizontal size={20} aria-hidden="true" />
+            </span>
+            <p className="text-body" style={{ fontWeight: 600 }}>
+              {t('landing.reassureControl')}
+            </p>
+          </div>
+
+          <div className="welcome-pillar-card">
+            <span className="choice-card-icon">
+              <Globe size={20} aria-hidden="true" />
+            </span>
+            <p className="text-body" style={{ fontWeight: 600 }}>
+              {t('landing.reassureLang')}
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="welcome-footer">
+        <div className="welcome-footer-inner">
+          <p className="text-caption" style={{ margin: 0 }}>{t('common.syntheticNotice')}</p>
+          <div className="row-12">
+            <Link to="/hub" className="text-label">{t('nav.hub')}</Link>
+            <Link to="/staff/login" className="text-label">{t('nav.staffPortal')}</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

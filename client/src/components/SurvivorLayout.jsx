@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Building2, FileCheck2, FilePlus2, Home, Phone, Shield } from 'lucide-react';
+import { Building2, FileCheck2, FilePlus2, Home, LayoutGrid, Phone, Shield } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppBar } from './AppBar';
@@ -17,6 +17,7 @@ export function SurvivorLayout({
 
   const navItems = [
     { to: '/', label: t('nav.home'), Icon: Home, match: (p) => p === '/' },
+    { to: '/hub', label: t('nav.hub'), Icon: LayoutGrid, match: (p) => p === '/hub' },
     {
       to: '/intake/support',
       label: t('nav.findHelp'),

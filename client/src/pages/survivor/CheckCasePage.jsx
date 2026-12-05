@@ -40,7 +40,7 @@ export function CheckCasePage() {
   return (
     <SurvivorLayout
       showBack
-      onBack={() => navigate('/')}
+      onBack={() => navigate('/hub')}
       stickyFooter={
         <Button
           type="submit"

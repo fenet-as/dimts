@@ -9,6 +9,7 @@
     "quickExitTooltip": "Tap here at any time to leave this page quickly.",
     "back": "Back",
     "home": "Home",
+    "hub": "Support Hub",
     "findHelp": "Find help",
     "checkCase": "Check status",
     "emergencyInfo": "Emergency help",
@@ -62,6 +63,19 @@
     "selectedCount": "Continue ({{count}} selected)",
     "notShared": "Not shared by survivor",
     "syntheticNotice": "Prototype notice: All organizations, cases, and staff accounts shown here use fictional synthetic data."
+  },
+  "welcome": {
+    "eyebrow": "Confidential · Anonymous · Free",
+    "heroTitle": "Your safety and support, on your terms.",
+    "heroBody": "Connect confidentially with verified medical, legal, counselling, shelter, and protection services. No account or personal name is required, and nothing is shared without your consent.",
+    "enterHub": "Get Help Now",
+    "howTitle": "How it works",
+    "step1Title": "Choose what you need",
+    "step1Desc": "Select support types and your general area—never an exact address.",
+    "step2Title": "Control what is shared",
+    "step2Desc": "Toggle exactly what each organization can see before sending.",
+    "step3Title": "Track with a Case Code",
+    "step3Desc": "Check updates anytime with your private code and 6-digit PIN."
   },
   "landing": {
     "title": "Find the help you need",

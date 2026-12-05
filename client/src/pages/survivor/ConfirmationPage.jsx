@@ -15,7 +15,7 @@ export function ConfirmationPage() {
 
   const handleDone = () => {
     resetSurvivorState();
-    navigate('/');
+    navigate('/hub');
   };
 
   return (

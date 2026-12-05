@@ -37,7 +37,7 @@ export function SupportPage() {
   return (
     <SurvivorLayout
       showBack
-      onBack={() => navigate(isEditing ? '/intake/review' : '/')}
+      onBack={() => navigate(isEditing ? '/intake/review' : '/hub')}
       stickyFooter={
         <Button
           variant="primary"

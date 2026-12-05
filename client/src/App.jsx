@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppStateProvider } from './state/AppStateContext';
 
+import { WelcomePage } from './pages/survivor/WelcomePage';
 import { LandingPage } from './pages/survivor/LandingPage';
 import { SupportPage } from './pages/survivor/SupportPage';
 import { AreaPage } from './pages/survivor/AreaPage';
@@ -31,7 +32,8 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           {/* Survivor flow (S1 - S13) */}
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<WelcomePage />} />
+          <Route path="/hub" element={<LandingPage />} />
           <Route path="/intake/support" element={<SupportPage />} />
           <Route path="/intake/area" element={<AreaPage />} />
           <Route path="/intake/details" element={<DetailsPage />} />
