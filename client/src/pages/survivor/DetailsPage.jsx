@@ -188,7 +188,7 @@ export function DetailsPage() {
                     height: 36,
                     borderRadius: 'var(--radius-full)',
                     border: 'none',
-                    backgroundColor: 'rgba(31, 41, 51, 0.8)',
+                    backgroundColor: 'rgba(41, 37, 50, 0.82)',
                     color: 'var(--color-white)',
                     display: 'inline-flex',
                     alignItems: 'center',

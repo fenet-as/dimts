@@ -1,33 +1,37 @@
 :root {
-  /* Color tokens */
-  --color-primary-700: #0F6B66;
-  --color-primary-600: #138A83;
-  --color-primary-500: #1A9A92;
-  --color-primary-100: #CDEBE8;
-  --color-primary-50: #E8F5F4;
+  /* SafeHer Theme Palette — Cream, Soft Lavender, Deep Purple & Dusty Pink */
+  --color-primary-800: #3A2954;
+  --color-primary-700: #493568; /* Deep Purple */
+  --color-primary-600: #5B447E;
+  --color-primary-500: #705896;
+  --color-primary-100: #E5DCF3;
+  --color-primary-50: #F3EEFA;  /* Soft Lavender */
 
-  --color-neutral-900: #1F2933;
-  --color-neutral-700: #3E4C59;
-  --color-neutral-500: #6B7785;
-  --color-neutral-300: #CBD2D9;
-  --color-neutral-100: #F1F4F6;
-  --color-neutral-50: #F8FAFB;
-  --color-white: #FFFFFF;
+  --color-dusty-pink: #E9A6B5;  /* Dusty Pink Accent */
+  --color-dusty-pink-soft: #F9E9EE;
 
-  --color-exit-600: #B3261E;
-  --color-exit-700: #931D16;
+  --color-neutral-900: #292532; /* Dark Charcoal (Primary text) */
+  --color-neutral-700: #534C5E;
+  --color-neutral-500: #77717F; /* Muted Gray (Secondary text) */
+  --color-neutral-300: #E9E1EF; /* Soft Lavender Gray (Borders) */
+  --color-neutral-100: #F6F1FA;
+  --color-neutral-50: #FFFCF8;  /* Warm Cream (Main background) */
+  --color-white: #FFFFFF;       /* White (Card background) */
 
-  --color-accent-700: #B45309;
-  --color-accent-50: #FEF3E2;
+  --color-exit-600: #9C2434;
+  --color-exit-700: #7E1B28;
 
-  --color-success-700: #1E7A4C;
-  --color-success-50: #E6F4EC;
+  --color-accent-700: #8D5300;
+  --color-accent-50: #FFF0D9;   /* Warning */
 
-  --color-info-700: #1D5FA8;
-  --color-info-50: #E7F0FA;
+  --color-success-700: #1D683F;
+  --color-success-50: #DDF3E5;  /* Success */
 
-  --color-error-700: #B3261E;
-  --color-error-50: #FDECEA;
+  --color-info-700: #493568;
+  --color-info-50: #F3EEFA;
+
+  --color-error-700: #9C2434;
+  --color-error-50: #FCE4E4;    /* Danger */
 
   /* Spacing tokens (4px scale) */
   --space-4: 4px;
@@ -39,22 +43,22 @@
   --space-48: 48px;
   --space-64: 64px;
 
-  /* Radius tokens */
-  --radius-8: 8px;
-  --radius-12: 12px;
+  /* Radius tokens (10-16px) */
+  --radius-8: 10px;
+  --radius-12: 14px;
   --radius-16: 16px;
   --radius-full: 9999px;
 
-  /* Elevation tokens */
-  --shadow-1: 0 1px 2px rgba(31, 41, 51, 0.08);
-  --shadow-2: 0 8px 24px rgba(31, 41, 51, 0.16);
+  /* Subtle soft shadows */
+  --shadow-1: 0 2px 10px rgba(73, 53, 104, 0.06);
+  --shadow-2: 0 10px 28px rgba(41, 37, 50, 0.14);
 
   /* Typography */
   --font-sans: 'Noto Sans', 'Noto Sans Ethiopic', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Focus ring */
-  --focus-ring: 2px solid var(--color-info-700);
+  --focus-ring: 2px solid var(--color-primary-700);
   --focus-offset: 2px;
 
   /* Motion */

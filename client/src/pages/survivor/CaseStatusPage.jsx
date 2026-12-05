@@ -192,7 +192,7 @@ export function CaseStatusPage() {
                   padding: 'var(--space-16)',
                   borderRadius: 'var(--radius-12)',
                   backgroundColor: 'var(--color-accent-50)',
-                  border: '1px solid #f0d4a4',
+                  border: '1px solid #f4dbb2',
                 }}
               >
                 <div className="row-between">

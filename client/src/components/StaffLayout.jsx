@@ -38,18 +38,8 @@ export function StaffLayout({ title, children }) {
   return (
     <div className="staff-shell">
       <aside className="staff-sidebar">
-        <div
-          style={{
-            height: 64,
-            padding: '0 var(--space-16)',
-            borderBottom: '1px solid var(--color-neutral-300)',
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          <span className="text-h3" style={{ color: 'var(--color-primary-700)' }}>
-            {t('app.title')}
-          </span>
+        <div className="staff-sidebar-header">
+          <span className="text-h3 staff-sidebar-brand">{t('app.title')}</span>
         </div>
 
         <nav className="stack-8" style={{ padding: 'var(--space-12)', flex: 1 }}>
@@ -65,8 +55,8 @@ export function StaffLayout({ title, children }) {
           ))}
         </nav>
 
-        <div style={{ padding: 'var(--space-16)', borderTop: '1px solid var(--color-neutral-300)' }}>
-          <div className="text-caption" style={{ marginBottom: 'var(--space-8)' }}>
+        <div className="staff-sidebar-footer">
+          <div className="text-caption staff-sidebar-user">
             {staffUser?.name || staffUser?.email}
           </div>
           <Button

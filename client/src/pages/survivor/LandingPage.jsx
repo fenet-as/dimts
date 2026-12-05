@@ -43,11 +43,11 @@ export function LandingPage() {
         aria-hidden="true"
       >
         <svg width="240" height="120" viewBox="0 0 240 120" fill="none">
-          <circle cx="80" cy="60" r="44" fill="#CDEBE8" />
-          <circle cx="135" cy="56" r="36" fill="#0F6B66" fillOpacity="0.16" />
+          <circle cx="80" cy="60" r="44" fill="#E9A6B5" fillOpacity="0.45" />
+          <circle cx="135" cy="56" r="36" fill="#493568" fillOpacity="0.16" />
           <path
             d="M44 86C68 58 102 58 124 78C144 96 172 90 198 62"
-            stroke="#0F6B66"
+            stroke="#493568"
             strokeWidth="3"
             strokeLinecap="round"
           />
