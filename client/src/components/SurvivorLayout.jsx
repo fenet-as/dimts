@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileCheck2, FilePlus2, LayoutGrid, Phone } from 'lucide-react';
+import { FileCheck2, FilePlus2, LayoutGrid, Phone, Sparkles } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppBar } from './AppBar';
@@ -29,6 +29,12 @@ export function SurvivorLayout({
       label: t('nav.checkCase'),
       Icon: FileCheck2,
       match: (p) => p.startsWith('/case'),
+    },
+    {
+      to: '/ai-support',
+      label: t('nav.aiSupport'),
+      Icon: Sparkles,
+      match: (p) => p.startsWith('/ai-support'),
     },
     {
       to: '/emergency',

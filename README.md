@@ -19,7 +19,8 @@
   - Browser metadata sets `noindex, nofollow` and `no-referrer`, and Case Codes / PINs are masked by default with explicit reveal toggles.
 
 ### Four Role-Based Flows
-1. **Survivor Guide (`/`, `/hub`, `/intake/*`, `/case/check`, `/case/status`, `/emergency`):**
+1. **Survivor Guide (`/`, `/hub`, `/intake/*`, `/ai-support`, `/case/check`, `/case/status`, `/emergency`):**
+   - Ask general confidential GBV safety, medical, legal, or privacy questions in the **AI Support Guide (`/ai-support`)** tab (English or Amharic; chats remain strictly in memory with zero DB logging, and surface `991`/`7711` immediately for urgent danger).
    - Select support needs (`medical`, `legal`, `psychological`, `shelter`, `protection`, or `unsure`) and general region/sub-city (never an exact street address or GPS).
    - Optionally write notes, attach metadata-stripped photos, and set a 6-digit PIN.
    - Review matching verified organizations in the selected area, toggle per-org consent, or store numbers without sending anything.
@@ -51,6 +52,10 @@
 
 ```text
 .
+├── ai/                         # Responsible GBV AI support module
+│   ├── systemPrompt.js         # Trauma-informed, non-identifying safety rules
+│   ├── knowledgeBase.js        # Bilingual (EN/AM) Ethiopian GBV support topics
+│   └── responder.js            # Optional Gemini/OpenAI LLM + offline guided fallback
 ├── client/                     # React + Vite frontend
 │   ├── public/favicon.svg      # Dimts shield-and-voice vector icon
 │   └── src/
@@ -162,6 +167,7 @@ The Express server automatically serves `client/dist/` and bootstraps tables + r
 
 - `GET /api/health` — Service health check
 - `GET /api/meta` — Regions/sub-cities, incident categories, and supported services
+- `POST /api/ai/chat` — Ephemeral bilingual AI GBV support Q&A (optional `GEMINI_API_KEY` / `OPENAI_API_KEY` or built-in guided fallback)
 - `POST /api/reports` — Anonymous report submission & verified provider matching
 - `POST /api/reports/login` — Case Code + PIN authentication
 - `GET /api/reports/me` — View submitted case details & referral timelines

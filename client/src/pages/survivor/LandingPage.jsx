@@ -6,6 +6,7 @@ import {
   Lock,
   Phone,
   SlidersHorizontal,
+  Sparkles,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -70,6 +71,21 @@ export function LandingPage() {
             </span>
           </div>
         </button>
+
+        <Link to="/ai-support" className="landing-action-card">
+          <span className="choice-card-icon">
+            <Sparkles size={22} aria-hidden="true" />
+          </span>
+          <div className="row-between" style={{ alignItems: 'flex-end' }}>
+            <div className="stack-8" style={{ gap: 4 }}>
+              <span className="text-h2">{t('nav.aiSupport')}</span>
+              <span className="text-caption">{t('aiSupport.subtitle')}</span>
+            </div>
+            <span className="landing-card-arrow" aria-hidden="true">
+              <ArrowRight size={18} />
+            </span>
+          </div>
+        </Link>
 
         <Link to="/emergency" className="landing-action-card">
           <span className="choice-card-icon" style={{ backgroundColor: 'var(--color-error-50)', color: 'var(--color-error-700)' }}>

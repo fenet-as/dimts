@@ -13,6 +13,7 @@
     "findHelp": "Find help",
     "checkCase": "Check status",
     "emergencyInfo": "Emergency help",
+    "aiSupport": "AI Support",
     "staffPortal": "Staff Portal",
     "menu": "Menu",
     "darkMode": "Dark mode",
@@ -362,5 +363,25 @@
     "fillContact": "Fill demo contact",
     "modeOff": "Demo shortcuts: Off",
     "modeOn": "Demo shortcuts: On"
+  },
+  "aiSupport": {
+    "title": "AI Support Guide",
+    "subtitle": "Ask confidential questions about safety, medical care, legal rights, or how Dimts protects your privacy.",
+    "privacyBanner": "Nothing typed here is saved to your device or database. Chats disappear when you leave or clear. Please avoid entering your real name or phone number.",
+    "welcomeMessage": "Hello. You are in a safe space. You can ask any general question about support services, your privacy choices, or next steps—nothing is shared unless you decide.",
+    "suggestionsTitle": "Common questions",
+    "q1": "Is my name or phone number shared?",
+    "q2": "How urgent is medical care?",
+    "q3": "What legal options or protection exist?",
+    "q4": "How does Dimts work step by step?",
+    "inputLabel": "Ask a question",
+    "inputPlaceholder": "Type your question in English or Amharic...",
+    "send": "Send",
+    "clearChat": "Clear chat",
+    "disclaimer": "General support information only — not medical, legal, or emergency dispatch advice.",
+    "urgentNotice": "If you are in immediate danger, call Police 991 or National Helpline 7711 right away.",
+    "actionIntake": "Browse Support Options",
+    "actionEmergency": "Emergency contacts (991 / 7711)",
+    "actionCase": "Check existing case"
   }
 }

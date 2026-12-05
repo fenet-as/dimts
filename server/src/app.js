@@ -13,6 +13,7 @@ const staffRoutes = require("./routes/staffRoutes");
 const orgRoutes = require("./routes/orgRoutes");
 const coordinatorRoutes = require("./routes/coordinatorRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 const { registerOrganization } = require("./controllers/orgController");
 
 const app = express();
@@ -65,6 +66,7 @@ app.use("/api/staff", staffRoutes);
 app.use("/api/org", orgRoutes);
 app.use("/api/coordinator", coordinatorRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Serve built React frontend when client/dist exists (for single-service deployment)
 const clientDist = path.resolve(__dirname, "../../client/dist");

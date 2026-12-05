@@ -183,6 +183,13 @@ const httpClient = {
   getAdminAuditLogs() {
     return request('/admin/audit-logs');
   },
+
+  askAiSupport({ message, history, language }) {
+    return request('/ai/chat', {
+      method: 'POST',
+      body: { message, history, language },
+    });
+  },
 };
 
 export const apiClient = httpClient;

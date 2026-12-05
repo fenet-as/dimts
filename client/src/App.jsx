@@ -17,6 +17,7 @@ import { ConfirmationPage } from './pages/survivor/ConfirmationPage';
 import { CheckCasePage } from './pages/survivor/CheckCasePage';
 import { CaseStatusPage } from './pages/survivor/CaseStatusPage';
 import { EmergencyPage } from './pages/survivor/EmergencyPage';
+import { AiSupportPage } from './pages/survivor/AiSupportPage';
 
 const lazyNamed = (loader, name) =>
   lazy(() => loader().then((mod) => ({ default: mod[name] })));
@@ -60,6 +61,7 @@ export default function App() {
             <Route path="/intake/confirmation" element={<ConfirmationPage />} />
             <Route path="/case/check" element={<CheckCasePage />} />
             <Route path="/case/status" element={<CaseStatusPage />} />
+            <Route path="/ai-support" element={<AiSupportPage />} />
             <Route path="/emergency" element={<EmergencyPage />} />
 
             {/* Staff, Coordinator & Admin portals (lazy-loaded to keep survivor bundle lean) */}

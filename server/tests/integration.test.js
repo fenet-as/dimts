@@ -387,3 +387,37 @@ test("2. Coordinator fallback proposal + survivor consent + PIN lockout + Admin 
   assert.equal(auditRes.status, 200);
   assert.ok(auditRes.data.some((l) => l.action === "ORG_APPROVED"));
 });
+
+test("3. AI Support endpoint validates input, answers in English/Amharic, and surfaces urgent emergency numbers", async () => {
+  const emptyRes = await req("/ai/chat", {
+    method: "POST",
+    body: { message: "   ", language: "en" },
+  });
+  assert.equal(emptyRes.status, 400);
+
+  const medRes = await req("/ai/chat", {
+    method: "POST",
+    body: { message: "How urgent is medical care after assault?", language: "en" },
+  });
+  assert.equal(medRes.status, 200);
+  assert.equal(medRes.data.urgentDanger, false);
+  assert.match(medRes.data.reply, /72/);
+  assert.ok(Array.isArray(medRes.data.suggestedActions));
+
+  const amRes = await req("/ai/chat", {
+    method: "POST",
+    body: { message: "ስሜ ወይም ስልኬ ለሌሎች ይጋራል?", language: "am" },
+  });
+  assert.equal(amRes.status, 200);
+  assert.equal(amRes.data.urgentDanger, false);
+  assert.match(amRes.data.reply, /ግላዊነት|ስም/);
+
+  const urgentRes = await req("/ai/chat", {
+    method: "POST",
+    body: { message: "He is hitting me right now I am in danger", language: "en" },
+  });
+  assert.equal(urgentRes.status, 200);
+  assert.equal(urgentRes.data.urgentDanger, true);
+  assert.match(urgentRes.data.reply, /991/);
+  assert.match(urgentRes.data.reply, /7711/);
+});
