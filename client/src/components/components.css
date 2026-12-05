@@ -103,49 +103,7 @@
   border-color: transparent;
 }
 
-/* Quick exit */
-.quick-exit-wrap {
-  position: relative;
-}
-
-.btn-quick-exit {
-  background-color: var(--color-exit-600);
-  color: var(--color-white);
-  min-width: 120px;
-  min-height: 44px;
-  padding: 0 var(--space-12);
-  border-radius: var(--radius-12);
-  font-size: 14px;
-  font-weight: 700;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-8);
-  box-shadow: 0 2px 8px rgba(156, 36, 52, 0.22);
-  transition: background-color var(--transition-fast);
-}
-
-.btn-quick-exit:hover {
-  background-color: var(--color-exit-700);
-}
-
-.quick-exit-tooltip {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 240px;
-  background-color: var(--color-neutral-900);
-  color: var(--color-white);
-  padding: var(--space-12);
-  border-radius: var(--radius-12);
-  font-size: 13px;
-  line-height: 18px;
-  box-shadow: var(--shadow-2);
-  z-index: 50;
-}
-
-/* App bar & Emergency strip */
+/* App bar */
 .app-bar-sticky {
   position: sticky;
   top: 0;
@@ -965,10 +923,6 @@
   right: 10px;
   width: 20px;
   height: 20px;
-}
-
-.survivor-sidebar .btn-quick-exit {
-  width: 100%;
 }
 
 /* Matches & Consent two-column layout */

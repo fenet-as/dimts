@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
 import { CaseCodeDisplay } from '../../components/CaseCodeDisplay';
 import { StatusBadge } from '../../components/StatusBadge';
-import { WarningBanner, InfoBanner } from '../../components/Banners';
+import { InfoBanner } from '../../components/Banners';
 import { Button } from '../../components/Button';
 import { useAppState } from '../../state/AppStateContext';
 
@@ -86,8 +86,6 @@ export function ConfirmationPage() {
           </div>
         </section>
       ) : null}
-
-      <WarningBanner>{t('confirmation.quickExitHint')}</WarningBanner>
     </SurvivorLayout>
   );
 }

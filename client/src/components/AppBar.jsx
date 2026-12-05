@@ -2,12 +2,10 @@ import { ChevronLeft, Menu, Shield, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LanguageToggle } from './LanguageToggle';
-import { QuickExit } from './QuickExit';
 
 export function AppBar({
   onBack,
   showBack = false,
-  showExitTooltip = false,
   menuOpen = false,
   onToggleMenu,
 }) {
@@ -58,7 +56,6 @@ export function AppBar({
 
         <div className="app-bar-right">
           <LanguageToggle />
-          <QuickExit showTooltip={showExitTooltip} />
         </div>
       </div>
     </header>

@@ -24,7 +24,7 @@ export function LandingPage() {
   };
 
   return (
-    <SurvivorLayout wide showExitTooltip>
+    <SurvivorLayout wide>
       <div className="stack-8">
         <h1 className="text-display">{t('landing.title')}</h1>
         <p className="text-body-l" style={{ color: 'var(--color-neutral-700)', maxWidth: 680 }}>

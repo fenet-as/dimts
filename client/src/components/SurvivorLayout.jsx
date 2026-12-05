@@ -3,14 +3,12 @@ import { Building2, FileCheck2, FilePlus2, Home, Phone, Shield } from 'lucide-re
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppBar } from './AppBar';
-import { QuickExit } from './QuickExit';
 
 export function SurvivorLayout({
   children,
   stickyFooter = null,
   showBack = false,
   onBack,
-  showExitTooltip = false,
   wide = false,
 }) {
   const { t } = useTranslation();
@@ -85,17 +83,12 @@ export function SurvivorLayout({
             );
           })}
         </nav>
-
-        <div className="staff-sidebar-footer">
-          <QuickExit />
-        </div>
       </aside>
 
       <div className="survivor-main-wrap">
         <AppBar
           showBack={showBack}
           onBack={onBack}
-          showExitTooltip={showExitTooltip}
           menuOpen={menuOpen}
           onToggleMenu={() => setMenuOpen((v) => !v)}
         />
