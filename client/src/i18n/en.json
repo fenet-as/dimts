@@ -228,7 +228,21 @@
     "deleteTitle": "Delete your case?",
     "deleteBody": "This removes your request and everything shared. This cannot be undone.",
     "deleteConfirm": "Yes, delete my case",
-    "deletedNotice": "Your case has been removed."
+    "deletedNotice": "Your case has been removed.",
+    "detailsTitle": "Your submitted case",
+    "hideDetails": "Hide details",
+    "showDetails": "View details",
+    "submittedAt": "Submitted",
+    "areaLabel": "Area",
+    "servicesLabel": "Support requested",
+    "categoryLabel": "Situation type",
+    "notesLabel": "Written notes",
+    "noNotes": "No written notes provided.",
+    "imagesLabel": "Uploaded photos",
+    "referralsHeading": "Referrals & updates",
+    "orgHours": "Hours",
+    "orgPhone": "Phone",
+    "updatesHistory": "Updates"
   },
   "status": {
     "pending_consent": "Waiting for your OK",

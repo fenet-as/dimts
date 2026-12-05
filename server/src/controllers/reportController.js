@@ -172,11 +172,14 @@ async function getMyReport(req, res, next) {
   try {
     const repRes = await pool.query(
       `SELECT r.id, r.case_code AS "caseCode", r.status, r.description, r.category_id,
+              r.created_at AS "createdAt", r.updated_at AS "updatedAt",
+              ic.code AS "categoryCode", ic.label_en AS "categoryEn", ic.label_am AS "categoryAm",
               a.name AS "areaName", a.name_am AS "areaNameAm",
               (SELECT COUNT(*)::int FROM report_images ri WHERE ri.report_id = r.id) AS "imageCount",
               EXISTS(SELECT 1 FROM coordinator_queue cq WHERE cq.report_id = r.id AND cq.state = 'open') AS "inCoordinatorQueue"
        FROM reports r
        LEFT JOIN areas a ON a.id = r.area_id
+       LEFT JOIN incident_categories ic ON ic.id = r.category_id
        WHERE r.id = $1`,
       [req.survivorReportId]
     );
@@ -190,6 +193,13 @@ async function getMyReport(req, res, next) {
       `SELECT service_type FROM report_support_needs WHERE report_id = $1`,
       [rep.id]
     );
+    const imgRes = await pool.query(
+      `SELECT id, file_name AS name, data_url AS "dataUrl"
+       FROM report_images
+       WHERE report_id = $1
+       ORDER BY created_at ASC`,
+      [rep.id]
+    );
 
     const refRes = await pool.query(
       `SELECT
@@ -198,6 +208,8 @@ async function getMyReport(req, res, next) {
          o.name AS "organizationName",
          o.name_am AS "organizationNameAm",
          o.contact_phone AS "organizationPhone",
+         o.hours AS "organizationHours",
+         o.address_hint AS "organizationAddress",
          ref.service_type AS service,
          ref.status,
          ref.updated_at AS "updatedAt",
@@ -213,18 +225,59 @@ async function getMyReport(req, res, next) {
       [rep.id]
     );
 
+    const referralIds = refRes.rows.map((r) => r.id);
+    const eventsByReferral = {};
+    if (referralIds.length > 0) {
+      const evRes = await pool.query(
+        `SELECT referral_id AS "referralId", actor_type AS "actorType",
+                from_status AS "fromStatus", to_status AS "toStatus",
+                note, created_at AS "createdAt"
+         FROM referral_events
+         WHERE referral_id = ANY($1)
+         ORDER BY created_at ASC`,
+        [referralIds]
+      );
+      for (const ev of evRes.rows) {
+        if (!eventsByReferral[ev.referralId]) eventsByReferral[ev.referralId] = [];
+        eventsByReferral[ev.referralId].push({
+          actorType: ev.actorType,
+          fromStatus: ev.fromStatus,
+          toStatus: ev.toStatus,
+          note: ev.note,
+          createdAt: ev.createdAt,
+        });
+      }
+    }
+
+    const referrals = refRes.rows.map((ref) => ({
+      ...ref,
+      events: eventsByReferral[ref.id] || [],
+    }));
+
     return res.status(200).json({
       id: rep.id,
       caseCode: rep.caseCode,
       status: rep.status,
+      createdAt: rep.createdAt,
+      updatedAt: rep.updatedAt,
       areaName: rep.areaName,
       areaNameAm: rep.areaNameAm,
+      category: rep.category_id
+        ? {
+            id: rep.category_id,
+            code: rep.categoryCode,
+            labelEn: rep.categoryEn,
+            labelAm: rep.categoryAm,
+          }
+        : null,
+      description: rep.description || "",
+      images: imgRes.rows,
       services: svcRes.rows.map((r) => r.service_type),
       hasDescription: Boolean(rep.description),
       imageCount: rep.imageCount,
       hasCategory: Boolean(rep.category_id),
       inCoordinatorQueue: rep.inCoordinatorQueue,
-      referrals: refRes.rows,
+      referrals,
     });
   } catch (err) {
     return next(err);

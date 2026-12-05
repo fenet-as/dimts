@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2, Eye, EyeOff, Phone, Trash2 } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronUp, Clock, Eye, EyeOff, MapPin, Phone, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SurvivorLayout } from '../../components/SurvivorLayout';
@@ -27,6 +27,7 @@ export function CaseStatusPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showCode, setShowCode] = useState(false);
+  const [showCaseDetails, setShowCaseDetails] = useState(true);
   const [reviewingProposalId, setReviewingProposalId] = useState(null);
   const [proposalConsent, setProposalConsent] = useState({
     area: true,
@@ -176,6 +177,123 @@ export function CaseStatusPage() {
         <p className="text-body">{t('common.loading')}</p>
       ) : report ? (
         <div className="stack-24">
+          {/* Submitted Case Summary (View Case Details) */}
+          <section className="panel-card stack-12" aria-label={t('caseStatus.detailsTitle')}>
+            <div className="row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+              <div className="stack-8" style={{ gap: 2 }}>
+                <h2 className="text-h3">{t('caseStatus.detailsTitle')}</h2>
+                {report.createdAt ? (
+                  <span className="text-caption">
+                    {t('caseStatus.submittedAt')}: {new Date(report.createdAt).toLocaleString()}
+                  </span>
+                ) : null}
+              </div>
+              <Button
+                type="button"
+                variant="tertiary"
+                size="sm"
+                icon={
+                  showCaseDetails ? (
+                    <ChevronUp size={16} aria-hidden="true" />
+                  ) : (
+                    <ChevronDown size={16} aria-hidden="true" />
+                  )
+                }
+                onClick={() => setShowCaseDetails((v) => !v)}
+              >
+                {showCaseDetails ? t('caseStatus.hideDetails') : t('caseStatus.showDetails')}
+              </Button>
+            </div>
+
+            {showCaseDetails ? (
+              <div className="stack-12" style={{ paddingTop: 'var(--space-8)', borderTop: '1px solid var(--color-neutral-200)' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+                  {report.areaName ? (
+                    <div className="stack-8" style={{ gap: 4 }}>
+                      <span className="text-caption">{t('caseStatus.areaLabel')}</span>
+                      <span className="row-8 text-label">
+                        <MapPin size={15} aria-hidden="true" />
+                        <span>{isAm && report.areaNameAm ? report.areaNameAm : report.areaName}</span>
+                      </span>
+                    </div>
+                  ) : null}
+
+                  {report.category ? (
+                    <div className="stack-8" style={{ gap: 4 }}>
+                      <span className="text-caption">{t('caseStatus.categoryLabel')}</span>
+                      <span className="text-label">
+                        {isAm && report.category.labelAm ? report.category.labelAm : report.category.labelEn}
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+
+                {report.services?.length > 0 ? (
+                  <div className="stack-8" style={{ gap: 6 }}>
+                    <span className="text-caption">{t('caseStatus.servicesLabel')}</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                      {report.services.map((svc) => (
+                        <span key={svc} className="service-pill">
+                          <ServiceIcon service={svc} size={15} />
+                          <span>{t(`help.${svc}`)}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="stack-8" style={{ gap: 4 }}>
+                  <span className="text-caption">{t('caseStatus.notesLabel')}</span>
+                  <p
+                    className="text-body"
+                    style={{
+                      margin: 0,
+                      padding: 'var(--space-12)',
+                      borderRadius: 'var(--radius-8)',
+                      backgroundColor: 'var(--color-neutral-50)',
+                      color: report.description ? 'var(--color-neutral-900)' : 'var(--color-neutral-500)',
+                    }}
+                  >
+                    {report.description || t('caseStatus.noNotes')}
+                  </p>
+                </div>
+
+                {report.images?.length > 0 ? (
+                  <div className="stack-8">
+                    <span className="text-caption">
+                      {t('caseStatus.imagesLabel')} ({report.images.length})
+                    </span>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+                        gap: 'var(--space-8)',
+                      }}
+                    >
+                      {report.images.map((img) => (
+                        <div
+                          key={img.id}
+                          style={{
+                            borderRadius: 'var(--radius-8)',
+                            border: '1px solid var(--color-neutral-200)',
+                            overflow: 'hidden',
+                            backgroundColor: 'var(--color-neutral-50)',
+                          }}
+                        >
+                          <img
+                            src={img.dataUrl}
+                            alt={img.name}
+                            style={{ width: '100%', height: 96, objectFit: 'cover', display: 'block' }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </section>
+
           {report.inCoordinatorQueue ? (
             <InfoBanner>{t('caseStatus.coordinatorWaiting')}</InfoBanner>
           ) : null}
@@ -337,7 +455,47 @@ export function CaseStatusPage() {
                         {t('caseStatus.lastUpdated')}:{' '}
                         {new Date(ref.updatedAt).toLocaleString()}
                       </span>
+                      {(ref.organizationPhone || ref.organizationHours) ? (
+                        <div className="row-12 text-caption" style={{ flexWrap: 'wrap', paddingTop: 2 }}>
+                          {ref.organizationPhone ? (
+                            <span className="row-8" style={{ gap: 4 }}>
+                              <Phone size={13} aria-hidden="true" />
+                              <span>{t('caseStatus.orgPhone')}: {ref.organizationPhone}</span>
+                            </span>
+                          ) : null}
+                          {ref.organizationHours ? (
+                            <span className="row-8" style={{ gap: 4 }}>
+                              <Clock size={13} aria-hidden="true" />
+                              <span>{t('caseStatus.orgHours')}: {ref.organizationHours}</span>
+                            </span>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </div>
+
+                    {ref.events?.length > 0 ? (
+                      <div
+                        className="stack-8"
+                        style={{
+                          padding: 'var(--space-12)',
+                          borderRadius: 'var(--radius-8)',
+                          backgroundColor: 'var(--color-neutral-50)',
+                          border: '1px solid var(--color-neutral-200)',
+                        }}
+                      >
+                        <span className="text-caption" style={{ fontWeight: 600 }}>
+                          {t('caseStatus.updatesHistory')}
+                        </span>
+                        <ul style={{ margin: 0, paddingLeft: 18 }} className="stack-8">
+                          {ref.events.map((ev, idx) => (
+                            <li key={`${ref.id}-ev-${idx}`} className="text-caption">
+                              {ev.toStatus ? <strong>{t(`status.${ev.toStatus}`)}</strong> : null}
+                              {ev.note ? (ev.toStatus ? ` — ${ev.note}` : ev.note) : ''}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
 
                     {/* Prompt to share contact once org has received/accepted the referral */}
                     {(ref.status === 'accepted' ||

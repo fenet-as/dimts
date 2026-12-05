@@ -237,8 +237,11 @@ test("1. Full survivor intake, consent, deferred contact, org lifecycle, isolati
   const sHeaders2 = { Authorization: `Bearer ${sLogin.data.token}` };
 
   const myCase = await req("/reports/me", { headers: sHeaders2 });
+  assert.equal(myCase.data.description, "Need confidential clinic support.");
+  assert.equal(myCase.data.images.length, 1);
   const medRef = myCase.data.referrals.find((r) => r.service === "medical");
   assert.equal(medRef.hasSharedContact, false);
+  assert.ok(Array.isArray(medRef.events) && medRef.events.length >= 2);
 
   const shareContact = await req(`/reports/me/referrals/${medRef.id}/contact`, {
     method: "PATCH",

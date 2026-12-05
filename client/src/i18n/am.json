@@ -228,7 +228,21 @@
     "deleteTitle": "ጉዳይዎን ይሰርዙ?",
     "deleteBody": "ይህ ጥያቄዎን እና የተጋራውን ሁሉ ያጠፋል። ይህን መመለስ አይቻልም።",
     "deleteConfirm": "አዎ፣ ጉዳዬን ሰርዝ",
-    "deletedNotice": "ጉዳይዎ ተሰርዟል።"
+    "deletedNotice": "ጉዳይዎ ተሰርዟል።",
+    "detailsTitle": "ያስገቡት ጉዳይ ዝርዝር",
+    "hideDetails": "ዝርዝሩን ደብቅ",
+    "showDetails": "ዝርዝሩን ይመልከቱ",
+    "submittedAt": "የተላከበት ቀን",
+    "areaLabel": "አካባቢ",
+    "servicesLabel": "የተጠየቀ ድጋፍ",
+    "categoryLabel": "የሁኔታው ዓይነት",
+    "notesLabel": "የተጻፈ ማስታወሻ",
+    "noNotes": "የተጻፈ ማስታወሻ የለም።",
+    "imagesLabel": "የተጫኑ ፎቶዎች",
+    "referralsHeading": "ሪፈራሎች እና ወቅታዊ ሁኔታ",
+    "orgHours": "የስራ ሰዓት",
+    "orgPhone": "ስልክ",
+    "updatesHistory": "ወቅታዊ መረጃዎች"
   },
   "status": {
     "pending_consent": "የእርስዎን ፈቃድ በመጠበቅ ላይ",
